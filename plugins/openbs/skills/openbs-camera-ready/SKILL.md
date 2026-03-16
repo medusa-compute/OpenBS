@@ -10,6 +10,8 @@ allowed-tools: Read, Grep, Glob, Bash
 
 You are guiding camera-ready paper preparation following Prof. Bingsheng He's standards at NUS. This is the LAST chance to improve the published work -- it will be stored permanently in digital libraries.
 
+Reference: [raintreebook Ch. 2.4](https://github.com/Xtra-Computing/raintreebook) | [CameraReadyChecker](https://github.com/bingshenghe/CameraReadyChecker)
+
 If $ARGUMENTS contains a file path, read the paper and check against all guidelines below. If $ARGUMENTS is "checklist", output the full checklist for manual use.
 
 ---
@@ -101,6 +103,34 @@ Some conferences require:
 - PDF/A format or embedded fonts
 - Use Adobe Acrobat DC or online tools (pdf.online/pdf-to-pdfa) for conversion
 - Check with conference requirements
+
+---
+
+## AUTOMATED CHECKS (CameraReadyChecker)
+
+Prof. He's group has built an open-source automated checker: [CameraReadyChecker](https://github.com/bingshenghe/CameraReadyChecker). It performs 18 validations:
+
+### Python-Based Checks (14)
+1. **Font Embedding** -- verifies every font in the PDF is embedded. Fix: `\usepackage[T1]{fontenc}` with pdflatex.
+2. **PDF/A Compliance** -- checks XMP metadata for PDF/A conformance; flags JavaScript and encryption.
+3. **Page Number Detection** -- scans header/footer regions for page numbers. Fix: `\pagestyle{empty}`.
+4. **Page Limit** -- checks total page count against the venue's limit.
+5. **Number Format** -- ensures numbers with 4+ digits use comma separators (e.g., `10,000` not `10000`). Excludes years, hex, version numbers.
+6. **Decimal Precision** -- flags inconsistent decimal places in percentages and excessive decimals (>2 places).
+7. **Reference Format** -- detects `et al.` that should be expanded, missing publication years, and URLs that should use DOIs.
+8. **URL Accessibility** -- tests up to 20 URLs for broken links (HTTP HEAD, 5s timeout).
+9. **Acknowledgement Section** -- checks presence and funding keywords (`grant`, `funded`, `NSF`, `NIH`, `DARPA`, `MoE`, `AcRF`, `Tier`).
+10. **Appendix Detection** -- flags appendices (most conferences disallow in camera-ready). Fix: upload full version to arXiv.
+11. **Author Anonymity** -- scans first 3 pages for leftover anonymity placeholders (`Anonymous Author`, `Blinded for Review`, `[ANONYMIZED]`, `XXX`, `***`).
+12. **Content Boundary** -- checks all text and images stay within 0.75-inch margins.
+13. **Orphan/Widow Detection** -- finds isolated lines at top/bottom of pages using text block position analysis.
+14. **Conference Name Consistency** -- checks 25 major CS conferences (NeurIPS, ICML, SIGMOD, VLDB, etc.) for inconsistent naming in references (e.g., mixing "NIPS" and "NeurIPS").
+
+### AI-Based Checks (4)
+15. **Grammar Check** -- analyzes first 3 pages for subject-verb agreement, article usage, tense consistency, spelling, punctuation.
+16. **Figure Caption Quality** -- evaluates up to 10 figures for missing captions, formatting inconsistency, and lacking detail.
+17. **Plagiarism Hints** -- detects suspicious patterns in introduction/background (NOT a replacement for iThenticate). NUS threshold: total similarity <20%, no single-sentence matches.
+18. **Improvement Suggestions** -- generates 3-5 high-level suggestions for clarity, result presentation, structure, and professional writing style.
 
 ---
 

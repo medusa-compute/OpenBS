@@ -137,29 +137,41 @@ This means:
 
 ## MANAGING INTERNS AND VISITING STUDENTS
 
-### Duration Requirements
+### Duration Requirements (raintreebook Ch. 1.2)
 - **Minimum preferred: 1 year** (at least 6 months absolute minimum)
 - A research project lifecycle needs at least 6 months
 - Plus time for potential rejection and revision of a paper
+- Typical achievements: co-authoring a paper, developing a research system, or delivering a useful tool
 
 ### Setting Up the Internship
 
-**2 months before arrival:**
+**Before arrival (2+ months):**
+- [ ] Identify a research problem with the visitor's future supervisor
+- [ ] Complete a literature review; write a state-of-the-art summary
+- [ ] Set 2-3 milestones with concrete results (OKRs)
 - [ ] Define expectations via Zoom call
 - [ ] Assign preliminary reading and coding tasks
-- [ ] Set specific milestones for the internship
 - [ ] Arrange regular meeting schedule
-- [ ] Assist with logistics (visa, housing, campus access)
+- [ ] Assist with logistics (visa, housing, campus access, communication channels)
 
 **Goal setting:**
 - For short visits (3 months): integrate into an **ongoing project** rather than starting a new one
 - For longer visits: can take on a subsection, progressing to more independent work
 - **PhD student leads the project** and should be first author if publication results
 
-### During the Internship
+### First Month
 - [ ] Campus tour and designated workspace on arrival
+- [ ] Meet the team proactively (talk to at least 5 people)
+- [ ] Join group activities, present background and plan
+- [ ] Finalize research plan with mentor
+
+### During the Internship (Months 2+)
+- [ ] Begin with mentored research on existing projects
+- [ ] Transition to leading own research direction
 - [ ] Frequent check-ins (at least weekly, more for new interns)
 - [ ] Midpoint progress review
+- [ ] Maintain clear notes and code repositories
+- [ ] Share regular progress updates
 - [ ] Progressively increase independence as capability is demonstrated
 
 ### Screening Interns (Interview Guidelines)
@@ -175,8 +187,14 @@ This means:
 
 ### End of Internship
 - [ ] Proper handover of all documents, code, and data
+- [ ] Submit final report
+- [ ] Continue paper revisions, system maintenance, and remote collaboration after departure
 - [ ] Visiting does NOT guarantee a recommendation letter -- must be earned through meaningful work
 - [ ] Cap of 10 university recommendations per visiting student
+
+### Do's and Don'ts for Visitors
+**Do:** Actively engage with the group (especially Week 1), present yourself clearly and early, be physically present, initiate collaborations, document your work.
+**Don't:** Work in isolation, skip meetings, stay in your dorm all day, be passive, disregard group norms.
 
 ---
 

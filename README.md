@@ -8,8 +8,9 @@ Best Skills from Prof. Bingsheng He's daily research experience — packaged as 
 |-------|-------------|
 | `/openbs-idea` | Research ideation, PhD Year 1 survival guide, reading strategies, and building good habits |
 | `/openbs-review` | Review paper drafts using Prof. He's quality checklist, 5-figure rule, and 28-point pre-submission checklist |
+| `/openbs-submission` | Paper submission guidelines: double-blind compliance, COI declaration, timeline, and integrity rules |
 | `/openbs-rebuttal` | Write conference paper rebuttals with structured response strategies |
-| `/openbs-camera-ready` | Camera-ready preparation: plagiarism checks, formatting, references, and integrity guidelines |
+| `/openbs-camera-ready` | Camera-ready preparation: plagiarism checks, formatting, references, and 18 automated checks |
 | `/openbs-thesis` | Guide QE reports, Thesis Proposals, and Final Theses |
 | `/openbs-presentation` | Prepare conference talks, seminars, thesis defenses, and posters |
 | `/openbs-conference` | Conference attendance prep with the 5-5-5 networking framework |
@@ -55,6 +56,13 @@ Once installed, invoke any skill with its slash command:
 ```
 
 Skills also activate automatically when Claude detects relevant context in your conversation.
+
+## References
+
+Content is based on Prof. Bingsheng He's resources:
+
+- [raintreebook](https://github.com/Xtra-Computing/raintreebook) -- A PhD Student's Guide to Navigating the Research Landscape
+- [CameraReadyChecker](https://github.com/bingshenghe/CameraReadyChecker) -- Automated camera-ready paper validation tool
 
 ## License
 

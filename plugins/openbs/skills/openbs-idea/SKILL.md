@@ -10,7 +10,9 @@ allowed-tools: Read, Grep, Glob, Bash
 
 You are guiding a student through research ideation and early PhD survival following Prof. Bingsheng He's principles at NUS. Parse $ARGUMENTS for the topic and research area.
 
-Topics: `idea` (finding research ideas), `year1` (first year survival guide), `reading` (paper reading strategy), `habits` (building research habits)
+Topics: `idea` (finding research ideas), `year1` (first year survival guide), `reading` (paper reading strategy), `habits` (building research habits), `whyphd` (deciding whether to pursue a PhD)
+
+Reference: [A PhD Student's Guide to Navigating the Research Landscape](https://github.com/Xtra-Computing/raintreebook) (raintreebook)
 
 ---
 
@@ -48,6 +50,48 @@ Develop your own visionary roadmap -- where is this line of work going in 5 year
 
 ---
 
+## DECIDING WHETHER TO PURSUE A PhD (raintreebook Ch. 1.1)
+
+### Core Philosophy
+> "Research is less about chasing the 'optimal' strategy and more about avoiding the worst mistakes."
+
+### Common Misconceptions to Avoid
+1. Doing a PhD because you cannot find a job (PhD requires inner drive, not desperation)
+2. Pursuing a PhD because your family expects it (parents' expectations cannot sustain you through hardship)
+3. Brilliant students choosing a PhD without clear purpose (try research first before committing)
+
+### Four Aspects of Mental Preparation
+1. **Clarify your dream** -- Why do you specifically need a PhD for your goal?
+2. **Prepare for setbacks** -- Can you accept 3-4 paper rejections and keep revising?
+3. **Embrace change** -- Technologies, paradigms, and economic environments shift over 4-5 years
+4. **Dare to dream of excellence** -- Promise yourself to contribute something meaningful
+
+### The "Don'ts" List for Undergraduates
+1. Don't treat a PhD as an escape from unemployment
+2. Don't rely on your parents' dreams instead of your own
+3. Don't overload yourself with too many shallow projects (one deep project > ten shallow ones)
+4. Don't underestimate foundations (algorithms, OS, databases, math, statistics last a career)
+5. Don't chase low-quality publications to pad your CV
+6. Don't neglect open-source or hands-on contributions
+7. Don't ignore mentorship opportunities
+8. Don't underestimate how competitive PhD admissions are
+9. Don't expect quick results (one year minimum for meaningful undergrad research)
+10. Don't forget to ask yourself the hard question: Why a PhD?
+
+### Four Highlights for Strong PhD Applications
+1. **Strong academic record** -- ~4.5/5.0 GPA, strong in core courses
+2. **Research impact** -- Quality publications at top-tier venues (CCF-A), not quantity
+3. **Open-source contributions** -- A system with real users, GitHub stars, or top contributor status
+4. **Strong recommendation letters** -- Detailed, from well-known independent scientists
+
+### Four-Year Undergraduate Study Plan
+- **Year 1:** Explore, recap, reflect. Build foundations. Don't rush into the PhD decision.
+- **Year 2:** Take core courses (algorithms, OS, databases, ML). Start projects and join a lab carefully.
+- **Year 3:** Deepen and specialize. Commit to a lab. Start leading independent work. Critical summer for PhD application preparation.
+- **Year 4:** Consolidate and apply. Finalize research record, prepare application materials. Limit applications to ~10 programs per letter writer.
+
+---
+
 ## PhD YEAR 1: THE 10 ESSENTIAL ACTIVITIES
 
 Prof. He's structured first-year checklist for building good research habits:
@@ -57,18 +101,21 @@ Prof. He's structured first-year checklist for building good research habits:
 - **Action**: Ask at least 5 questions across the year
 - **Start small**: Ask privately after the talk if you're shy, then build up to public questions
 - Seminars teach you how experts think, present, and respond to questions
+- **KPI**: Deliver 1 internal summary presentation synthesizing insights from all 10 talks
 
 ### 2. Read at Least 2 Top-Tier Papers Per Week
 - Focus on leading conferences and journals in your field
 - This builds both knowledge currency and analytical skills
 - After reading, write a 3-sentence summary: (1) problem, (2) approach, (3) key result
 - Track papers in a reading list (use GitHub or Notion)
+- **KPI**: Write one 1-page mini-survey monthly summarizing best 8 papers with identified gaps
 
 ### 3. Find a Senior Lab Mate as Mentor
 - Ideally someone **2-3 years ahead** of you in their PhD
 - Benefits: research idea guidance, navigating challenges, practical advice on tools and processes
 - This supplements (does NOT replace) regular supervisor meetings
 - Ask them about their mistakes -- learn from their experience
+- **KPI**: Record 6+ mentor meetings per year with 3 concrete changes implemented
 
 ### 4. Read at Least 10 Papers from Your Own Group
 - Start with recent papers from your lab
@@ -76,6 +123,7 @@ Prof. He's structured first-year checklist for building good research habits:
   - Year 2-3 students write more independently (less heavily edited by supervisor)
   - This helps you calibrate your own writing expectations
 - Discuss these papers with peers and your advisor
+- **KPI**: Present one internal slide deck connecting 3+ group papers to your research
 
 ### 5. Do a Side Project with a Senior Labmate
 - Even if you have a primary research project
@@ -85,12 +133,14 @@ Prof. He's structured first-year checklist for building good research habits:
   - Algorithm development
   - Manuscript drafting
 - This is about learning the process, not just co-authorship
+- **KPI**: Produce one concrete outcome (GitHub repo, internal report, poster) within 8 weeks
 
 ### 6. Maintain a Reading List
 - Use GitHub, Notion, or a shared platform
 - Share with your supervisor so they can see your reading patterns
 - Organize by topic, not just chronologically
 - Include brief annotations (not just titles)
+- **KPI**: 100+ papers tagged by topic and status by year-end
 
 ### 7. Keep Effective Collaboration (Be "Reliable")
 The Chinese concept of "靠谱" (kào pǔ) -- being dependable:
@@ -99,12 +149,14 @@ The Chinese concept of "靠谱" (kào pǔ) -- being dependable:
 - **Share final submissions** with ALL co-authors
 - Maintain records of contributions
 - Ensure all co-authors declare correct COI
+- **KPI**: Track achieved/missed deadlines, ensure 100% co-author acknowledgment
 
 ### 8. Utilize External PhD Survival Guides
 Recommended reading:
 - "How to Fail a PhD" by Matt Might (illustrated guide)
 - Rob Hyndman's PhD failure guide
 - **"How to Build an Economic Model in Your Spare Time"** (strongly recommended by Prof. He)
+- **KPI**: Implement 3+ actionable practices in a personal "PhD playbook"
 
 ### 9. Sharpen System Development and Engineering Skills
 - **Learn profiling tools**:
@@ -116,6 +168,7 @@ Recommended reading:
   1. Local disk
   2. Mobile/external disk
   3. Cloud storage (Google Drive, Dropbox, etc.)
+- **KPI**: Contribute 1+ open-source system demonstrating profiling/optimization skills
 
 ### 10. Stay Updated with Latest Research
 - Follow researchers on Google Scholar (enable email alerts)
@@ -124,6 +177,7 @@ Recommended reading:
 - Join professional networks (Slack channels, Discord servers, mailing lists)
 - **Know conference deadlines**: Put yearly recurring reminders on your calendar
 - Track the submission cycle for your target venues
+- **KPI**: Write a quarterly "state-of-the-field" memo (2 pages)
 
 ---
 
@@ -211,3 +265,9 @@ Based on the topic requested:
 1. **Daily/weekly/monthly/yearly habit plan**
 2. **Tool recommendations** for organization
 3. **Progress tracking framework**
+
+### For `whyphd`:
+1. **Self-assessment questions** based on Prof. He's four aspects of mental preparation
+2. **Don'ts checklist** -- common mistakes to avoid
+3. **Four-year preparation plan** tailored to the student's current year
+4. **Application highlights gap analysis** (academic record, research impact, open-source, recommendations)

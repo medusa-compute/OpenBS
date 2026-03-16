@@ -78,10 +78,23 @@ Chapter 5: Conclusion and Future Work (~4-5 pages)
 - Should take **2-3 full working days** based on 2-3 existing publications
 - If it takes more, rethink your approach
 
+### Three Main Purposes (raintreebook Ch. 2.6)
+1. **Summarize Progress** -- document accomplishments with at least 2 of 3 main chapters substantially completed
+2. **Propose Future Research** -- articulate remaining work, hypotheses, plans, methodology, timelines
+3. **Seek Feedback** -- obtain constructive input from committee to refine direction
+
 ### What to Include
 - **3 completed works** plus future directions is the expected scope
 - Each chapter maps to one publication with self-contained related work
 - Future work should be concrete enough to show feasibility (preliminary ideas, initial evidence)
+
+### Three Common Scenarios
+- **Rich portfolio (4-5 papers):** Curate a focused subset -- "museum exhibit curated around a central theme"
+- **Typical progress (2-3 papers):** Organize and connect works with logical flow as progress report + roadmap
+- **Still in progress (1 paper or drafts):** Demonstrate potential and feasibility; committee feedback is invaluable
+
+### AI Era Alignment
+Reframe earlier contributions for current relevance rather than abandoning them (e.g., reposition GNN research around LLM integration)
 
 ### TP Structure (from real exemplars)
 ```
@@ -130,10 +143,48 @@ Chapter 8: Publications (selected and other)
 - Run through iThenticate before submission
 - Total similarity must be under 20%
 
+### Thesis Submission Timeline (raintreebook Ch. 2.7)
+
+**D1 = Thesis submission date, D2 = Defense date**
+
+| When | Action |
+|------|--------|
+| D1 - 2 months | Line up examiners. Send one-page PDF (title + abstract) |
+| D1 - 2 months to D1 - 1 month | Update thesis: point-to-point response to proposal feedback, refresh literature review, ensure Paper 3 reads as a complete chapter |
+| D1 - 1 month | Supervisor review + plagiarism check. Mini-checklist: figures/tables numbered, cross-references resolved, consistent notation, data/code availability, ethics statements |
+| D1 | Submit thesis. Reviews take 2-3 months. Maintain university affiliation until defense |
+| D1 + 2-3 months | Reviews arrive. Fix defense date (D2). Backward-plan from D2 |
+| D2 - 2 weeks | Send draft defense deck to supervisor (~40 slides for 40 minutes) |
+| D2 - 1 week | At least 2 full rehearsals (solo for timing, with peers for feedback). Record yourself |
+| D2 | Defense. Most receive minor revisions with 2-week window |
+| D2 + 2 weeks | Submit final thesis with plagiarism check report |
+
+### Defense Slide Structure (~40 slides)
+1. Title + Contributions overview
+2. Motivation and background
+3. Literature gaps
+4. Papers 1-3 (5-7 slides each, deep dive on 2 papers)
+5. Conclusion and impact
+6. Future work
+7. Addressing examiner/proposal feedback
+8. Publications list
+9. Acknowledgements
+10. Backup "parking lot" slide for anticipated questions
+
+### Defense Q&A Preparation
+Prepare answers for these common questions:
+- Why this problem now? What truly changed?
+- What is the strongest limitation of your work?
+- How reproducible are your results? What would someone need to replicate them?
+- What are the threats to validity?
+- How do your papers connect to form a coherent thesis?
+- What would you do differently if starting over?
+
 ### Post-Defense Logistics
 - Submit plagiarism report
-- Manage visa/student status
+- Manage visa/student status (Student Pass typically cancelled shortly after defense in Singapore)
 - Plan career early (don't wait until after defense)
+- Employment Pass processing takes ~2 months in Singapore
 - Defense refreshment budget: $10/person, max $200 SGD (NUS SoC policy)
 
 ---
