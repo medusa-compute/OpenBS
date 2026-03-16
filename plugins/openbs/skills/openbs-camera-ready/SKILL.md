@@ -1,5 +1,5 @@
 ---
-name: camera-ready
+name: openbs-camera-ready
 description: Guide camera-ready paper preparation following Prof. Bingsheng He's (NUS) 6-step process, including plagiarism checks, formatting, acknowledgements, references, and research integrity DON'Ts. Use after paper acceptance.
 disable-model-invocation: true
 argument-hint: "[paper-file-path] or 'checklist' for just the checklist"

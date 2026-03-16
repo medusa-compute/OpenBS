@@ -1,5 +1,5 @@
 ---
-name: broader-impact
+name: openbs-broader-impact
 description: Write Broader Impact sections for NeurIPS and other venues following Prof. Bingsheng He's (NUS) framework. Covers benefits, risks, uncertainties, and tractable/neglected/significant impacts. Use when writing impact or ethics sections.
 disable-model-invocation: true
 argument-hint: "[paper-topic or file-path]"

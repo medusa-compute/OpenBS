@@ -1,5 +1,5 @@
 ---
-name: collaboration
+name: openbs-collaboration
 description: Guide effective research collaboration, industry partnerships, and intern/visitor management following Prof. Bingsheng He's (NUS) principles. Covers ownership, communication norms, industry meeting prep, and working with interns. Use when starting collaborations or preparing for industry meetings.
 disable-model-invocation: true
 argument-hint: "[type: research|industry|intern|email] [details]"

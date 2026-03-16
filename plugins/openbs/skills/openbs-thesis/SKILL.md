@@ -1,5 +1,5 @@
 ---
-name: thesis
+name: openbs-thesis
 description: Guide writing of Qualifying Exam (QE) reports, Thesis Proposals (TP), and Final Theses following Prof. Bingsheng He's (NUS) guidelines and real exemplars. Covers structure, conversion from papers, plagiarism, and defense preparation.
 disable-model-invocation: true
 argument-hint: "[type: qe|tp|thesis|defense] [topic or file-path]"
@@ -158,7 +158,7 @@ Based on the type requested:
 6. **Missing elements** -- publications list, proper chapter endings, etc.
 
 ### For defense preparation:
-Refer to `/openbs:presentation defense [topic]` for slide preparation.
+Refer to `/openbs-presentation defense [topic]` for slide preparation.
 Additional defense-specific advice:
 - Select 2 main papers for deep discussion in your defense talk
 - Prepare for questions about methodology, limitations, and future work

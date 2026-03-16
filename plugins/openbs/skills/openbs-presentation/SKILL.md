@@ -1,5 +1,5 @@
 ---
-name: presentation
+name: openbs-presentation
 description: Help prepare academic presentations, slides, and posters following Prof. Bingsheng He's (NUS) guidelines. Covers conference talks (20 min), seminars (40 min), thesis defense, and posters. Use when preparing any academic presentation.
 disable-model-invocation: true
 argument-hint: "[type: talk|defense|seminar|poster] [topic or file-path]"

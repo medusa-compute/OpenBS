@@ -1,5 +1,5 @@
 ---
-name: conference
+name: openbs-conference
 description: Prepare for academic conference attendance following Prof. Bingsheng He's (NUS) guidelines. Covers the 5-5-5 networking framework, pre/during/post conference checklists, safety tips, and post-conference reflection. Use before attending any academic conference.
 disable-model-invocation: true
 argument-hint: "[conference-name] [your-research-area]"
@@ -18,7 +18,7 @@ You are helping a student prepare for conference attendance following Prof. Bing
 - Rehearse with your research group **at least once** (ideally 2 weeks before)
 - Send slides to supervisor beforehand for review
 - Practice with a timer -- do not exceed your time slot
-- Use `/openbs:presentation talk [topic]` for slide preparation help
+- Use `/openbs-presentation talk [topic]` for slide preparation help
 
 ### 2. The 5-5-5 Networking Framework
 

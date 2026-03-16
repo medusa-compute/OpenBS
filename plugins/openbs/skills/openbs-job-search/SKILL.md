@@ -1,5 +1,5 @@
 ---
-name: job-search
+name: openbs-job-search
 description: Guide academic job search following advice from Prof. Bingsheng He's group at NUS. Covers timeline, application package (research/teaching/EDI statements), job talks, interviews, and offer negotiation. Use when preparing for the academic job market.
 disable-model-invocation: true
 argument-hint: "[stage: prepare|apply|statement|talk|interview|negotiate] [details]"

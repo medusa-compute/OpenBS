@@ -1,5 +1,5 @@
 ---
-name: rebuttal
+name: openbs-rebuttal
 description: Write a conference paper rebuttal following Prof. Bingsheng He's (NUS) proven rebuttal strategies. Analyzes reviews, categorizes concerns, drafts structured responses with evidence, and prepares confidential comments to SPC/AC. Use after receiving paper reviews.
 disable-model-invocation: true
 argument-hint: "[reviews-file-path or paste reviews]"

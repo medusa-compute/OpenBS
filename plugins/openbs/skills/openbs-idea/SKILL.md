@@ -1,5 +1,5 @@
 ---
-name: idea
+name: openbs-idea
 description: Help find good research ideas and navigate early PhD years following Prof. Bingsheng He's (NUS) PhD Survival Guide. Covers the Year 1 checklist (10 activities), reading strategies, mentorship, research ideation, and building good habits.
 disable-model-invocation: true
 argument-hint: "[topic: idea|year1|reading|habits] [research-area]"
@@ -149,7 +149,7 @@ For the ~50 papers you study deeply:
 - Map collaborative networks in your field
 - Identify who works with whom
 - Understand which problems different groups focus on
-- This helps with conference networking (see `/openbs:conference`)
+- This helps with conference networking (see `/openbs-conference`)
 
 ---
 

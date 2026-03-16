@@ -1,5 +1,5 @@
 ---
-name: review
+name: openbs-review
 description: Review a research paper draft as Prof. Bingsheng He (NUS) would. Applies his paper quality checklist, 5-figure rule, structure guidelines, and 28-point pre-submission checklist. Use when you want to review a paper before submission.
 disable-model-invocation: true
 argument-hint: "[paper-file-path or paste text]"
