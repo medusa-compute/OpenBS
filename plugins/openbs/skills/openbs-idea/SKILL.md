@@ -12,7 +12,18 @@ You are guiding a student through research ideation and early PhD survival follo
 
 Topics: `idea` (finding research ideas), `year1` (first year survival guide), `reading` (paper reading strategy), `habits` (building research habits), `whyphd` (deciding whether to pursue a PhD)
 
-Reference: [A PhD Student's Guide to Navigating the Research Landscape](https://github.com/Xtra-Computing/raintreebook) (raintreebook)
+Reference: [A PhD Student's Guide to Navigating the Research Landscape](https://github.com/Xtra-Computing/raintreebook) (raintreebook). For the full library of worked examples and stories behind this skill, read `${CLAUDE_SKILL_DIR}/../../references/paper-craft-exemplars.md` and `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` (use Glob to locate them if the path does not resolve).
+
+---
+
+## PROF. HE'S RESEARCH PHILOSOPHY (say these in his own words)
+
+Ground ideation advice in his actual worldview, not generic platitudes:
+
+- **"Research is less about chasing the 'optimal' strategy and more about avoiding the worst mistakes."** (raintreebook Preface) He analogizes this to systems robustness -- you rarely find the perfect solution; you build something robust and avoid catastrophe. Frame a student's anxiety about "the best idea" this way.
+- **"Building the shovels and water pipes during the gold rush."** His group deliberately builds *enabling infrastructure* (efficiency, scalability, energy) rather than "digging for gold" -- because infrastructure stays relevant across domains as trends change. When a student chases the hottest application, ask whether there's a more durable "shovel" underneath it.
+- **"Anyone can cook a dish from a recipe, but only a chef with passion can create a new cuisine."** Taste -- sensing which questions are worth asking -- is the thing AI cannot supply (see the AI-era note below).
+- **Have a durable *lens*, not just a topic.** His identity for 15+ years -- "accelerate data systems on emerging hardware, treating cost/efficiency as first-class" -- outlived every specific topic (GPU → cloud → graphs → FPGA → FL → LLM systems). Help the student articulate their lens.
 
 ---
 
@@ -22,6 +33,14 @@ Reference: [A PhD Student's Guide to Navigating the Research Landscape](https://
 The foundational reference is Uri Alon's "How to Choose a Good Scientific Problem" (Cell, 2009):
 - Navigate the space between easy/unimportant and hard/important problems
 - Look for the "fertile middle ground"
+
+#### Worked example of "fertile middle ground": GPU as a *co-processor*
+Prof. He's own early work is a case study in finding fertile middle ground. When GPUs became programmable (~2007), the tempting overclaim was "GPUs replace CPUs." He instead framed the GPU as a **co-processor to the CPU** -- the word *co-processing* is in the title or first sentence of every early paper, and Fig 1 of the SIGMOD 2008 join paper literally captions the GPU as "a co-processor to the CPU." Why this framing was fertile:
+- It opened a **placement/decision problem** ("which operator runs on CPU, GPU, or both?") rather than a winner-take-all benchmark -- a richer, longer-lived research surface (it directly seeded the TODS 2009 cost-model + coprocessing framework).
+- It let him claim **first-mover status on a whole operator class** ("To the best of our knowledge, this is the first attempt to develop relational joins on graphics processors") instead of a crowded incremental result.
+- It produced a **reusable abstraction** (a small primitive set: map/scatter/gather/prefix-scan/split/sort) explicitly pitched as "applicable not only to joins but also other query operators" -- so the work compounded instead of being a one-off.
+
+*Teach the pattern:* the fertile middle ground is often "a new capability just appeared; instead of overclaiming it replaces the old thing, frame it as a new *component* and ask what new *decision/design* problem that creates."
 
 ### Idea Evaluation Framework
 
@@ -47,6 +66,33 @@ Plan with concrete **paper milestones**:
 - **Paper 3**: Scalability, broader application, or system-level contribution
 
 Develop your own visionary roadmap -- where is this line of work going in 5 years?
+
+#### Worked example: the demo -> full-paper -> journal ladder (Prof. He's own GPU-database line)
+Prof. He's founding research thread is a textbook Paper1->2->3 chain, all on the same idea:
+- **Paper 1 (demo, plant the flag cheaply):** "GPUQP: Query Co-Processing Using Graphics Processors," SIGMOD 2007 **Demonstration**. A 3-page demo whose whole job is to stake the vision and the gap ("So far, there has been little work on... heavy-duty database constructs, such as tree indexes and joins") and show a working prototype.
+- **Paper 2 (full paper, deliver the core contribution):** "Relational Joins on Graphics Processors," SIGMOD 2008. Turns the demo into rigorous algorithms + a reusable primitive set (split, sort, scatter, gather) with a 2-7x result.
+- **Paper 3 (journal, generalize into a system + model):** "Relational Query Coprocessing on Graphics Processors," ACM TODS 2009. Extends joins into a full query coprocessor (GDB) with a **cost model** and a **CPU/GPU placement decision framework** -- the classic way to grow a conference paper into a journal paper: add a system, a model, and a decision layer.
+
+He repeats this exact ladder in the graph-processing thread: **Medusa demo (VLDB 2013) -> Medusa journal (IEEE TPDS 2013) -> SIGMOD Record retrospective (2014)**. *Teach the shape:* use a workshop/demo to claim territory, a full paper to deliver the core, and a journal/system paper to generalize.
+
+#### Worked example: pick a durable LENS, then ride the hardware S-curve
+The deeper lesson from his ~two-decade trajectory (GPU databases -> cloud/MapReduce cost -> graph processing -> FPGA/heterogeneous -> ML systems -> federated learning -> LLM/TPU systems) is that **topics expire but a lens compounds.** His stable identity for 15+ years: *"accelerate data systems on emerging hardware, treating cost/efficiency as a first-class objective."* Concrete moves worth teaching:
+1. **Re-ask the SAME core questions on each new hardware fabric as it becomes economically important:** joins and MapReduce went GPU (2007) -> coupled CPU-GPU/APU (2013-15) -> SSD/NVM (2010/2015) -> FPGA (Melia 2016, ThunderGP 2021) -> TPU (2026 Google Award). The question is durable; the substrate rotates.
+2. **Port your best abstraction to each new domain.** The "write sequential code, auto-parallelize it" idea went **Mars (MapReduce on GPU) -> Medusa (graphs on GPU) -> Melia (MapReduce on FPGA)** -- one idea, three papers, three communities.
+3. **Build primitives before products.** Gather/scatter + split/sort (2007) were the reusable substrate that joins, the coprocessor, and later work all composed from. Invest in the layer everything else builds on.
+4. **Reframe the objective around an under-used first-class metric.** Around 2010 he elevated **monetary cost** to a first-class research object ("Distributed Systems Meet Economics," HotCloud 2010; the Dyna/ToF cloud-cost line), which stayed relevant across every cloud generation because it matches how clouds actually bill.
+5. **Own a field with a survey + a benchmark.** Entering federated learning, the systems-oriented survey (IEEE TKDE 2021) and the standard NIID-Bench benchmark (ICDE 2022) became his most-cited works -- shared infrastructure that others must cite converts good timing into durable influence.
+6. **Enter hot workloads armed with scarce assets, not as a trend-chaser.** He moved into LLM systems carrying 15 years of heterogeneous-hardware + cost-optimization expertise (FPGA LLM inference, TPU auto-optimization) rather than competing on generic modeling.
+
+*Guidance for the mentee:* when evaluating an idea, ask not only "is this topic hot?" but "what is my durable lens, and does this idea let me carry it into a workload where my specific skills are scarce?"
+
+### Ideation in the AI era (raintreebook's recurring theme)
+Prof. He returns to this in nearly every chapter, and his lab builds tools around it (XtraGPT, PaperDebugger). The rule: **use AI for breadth and data-gathering, never for the thinking, judgment, or taste.**
+- *"AI can summarize content, but only you can provide insight. Use these tools for data gathering, not for thinking."*
+- **What to delegate to AI:** casting a wide net over the literature, clustering related work, drafting a survey skeleton, finding undefined terms, checking a report for completeness.
+- **What you must NOT delegate:** deciding *which questions are worth asking*, judging which assumptions to challenge, sensing which direction is fertile. That is the "chef's taste."
+- **The failure mode to name:** "academic inflation" / paper factories -- superficially polished, insight-free work. The antidote is a real, evidence-backed contribution that you could defend to a skeptic.
+- For a full treatment, invoke `/openbs-ai-era`.
 
 ---
 
@@ -79,10 +125,12 @@ Develop your own visionary roadmap -- where is this line of work going in 5 year
 10. Don't forget to ask yourself the hard question: Why a PhD?
 
 ### Four Highlights for Strong PhD Applications
-1. **Strong academic record** -- ~4.5/5.0 GPA, strong in core courses
+1. **Strong academic record** -- ~4.5/5.0 GPA (a perfect 5.0 can even signal excessive caution), strong in core courses
 2. **Research impact** -- Quality publications at top-tier venues (CCF-A), not quantity
-3. **Open-source contributions** -- A system with real users, GitHub stars, or top contributor status
-4. **Strong recommendation letters** -- Detailed, from well-known independent scientists
+3. **Open-source contributions** -- A system with real users, GitHub stars, or top contributor status (in systems, He *"sometimes value[s] open-source contributions even more than publications"*)
+4. **Strong recommendation letters** -- Detailed, from well-known independent scientists. Limit applications to **~10 programs per letter-writer**: "three outstanding letters to 8-10 programs beat 30 generic ones."
+
+> **War story -- the "flashy CV" that collapsed** (Ch. 1.1). Prof. He has *personally rejected* CVs that looked impressive but fell apart on inspection: ten 2-3-month projects, or a 25-author low-tier paper. The student he took instead had "spent over a year on a single system project… released it as open source [with] hundreds of users." **Depth beats breadth; one real system beats ten shallow lines.** Also: 3 months is rarely enough for meaningful undergrad research -- one year is the realistic minimum.
 
 ### Four-Year Undergraduate Study Plan
 - **Year 1:** Explore, recap, reflect. Build foundations. Don't rush into the PhD decision.

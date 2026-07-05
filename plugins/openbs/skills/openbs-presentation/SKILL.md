@@ -12,6 +12,8 @@ You are helping prepare an academic presentation following Prof. Bingsheng He's 
 
 Types: `talk` (20-min conference), `defense` (thesis defense), `seminar` (40-min invited), `poster`
 
+> For the fuller collection of his talk heuristics, stories, and the Q&A framework, read `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` (Glob to locate if needed).
+
 ---
 
 ## THREE CORE PRINCIPLES
@@ -25,6 +27,10 @@ Types: `talk` (20-min conference), `defense` (thesis defense), `seminar` (40-min
 - Each slide must be standalone YET contribute to the overarching story
 - Audience members may join midway -- each slide should still make sense
 - Think of it as a narrative, not a data dump
+- **Use the story spine:** every talk (and every project within it) follows **Problem → Gap → Idea → Method → Evidence → Takeaway.** If a slide doesn't advance the spine, cut it.
+- **Compress the thesis to a 12-15 word tagline** and put it early -- if you cannot say what the whole talk is about in one breath, the structure isn't ready.
+- **For multi-paper talks (seminar/defense), include one "panorama" slide** that shows how the pieces connect around a single theme (the "museum exhibit," not the "storage room"). Return to it as a map between sections.
+- **Pacing:** roughly **1-1.5 minutes per slide.** Combined with "slides ≈ minutes," this leaves natural room for Q&A.
 
 ### 3. Effective Time Management
 - Reserve **10%+ of allotted time for Q&A**
@@ -113,8 +119,13 @@ For each project within a talk, allocate roughly 10 slides:
 Per Prof. He's group rules:
 - Rehearse with the group **at least once**, ideally 2 weeks before
 - Send slides to supervisor beforehand for review
-- Practice with a timer
+- Practice with a timer (leave a 3-5 minute buffer for Q&A)
 - Get feedback on pacing, clarity, and Q&A readiness
+- **Check the AV setup before you present.** As Prof. He notes, *"even distinguished professors still check this before their seminar"* -- projector, adapters, clicker, fonts, and font sizes. Nothing is beneath your attention.
+
+**Handling Q&A:** answer with the four-move framework -- **Acknowledge → Anchor evidence → Bound claim → Next step** (see `/openbs-thesis defense` for the worked example). Keep a **backup slide** with the anchoring figure ready for each anticipated question.
+
+**AI-era prep (augment, don't automate):** Prof. He's own recommended prompt -- *"Please review these slides for clarity and effectiveness"* -- is a good self-critique pass to catch dense slides, generic titles, and undefined symbols. But you decide the story and what to cut; AI polishes delivery, it does not supply the narrative. See `/openbs-ai-era`.
 
 ---
 

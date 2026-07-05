@@ -12,6 +12,8 @@ You are guiding a student through QE/TP/Thesis writing following Prof. Bingsheng
 
 Types: `qe` (Qualifying Exam), `tp` (Thesis Proposal), `thesis` (Final Thesis), `defense` (Defense preparation)
 
+> **Guiding philosophy to convey throughout** (raintreebook 2.5/2.6). A thesis is *"not a storage room for all your work, but a museum exhibit curated around a central theme."* The QE-to-thesis journey has "酸甜苦辣" (the full range of flavors) and is "先苦后甘" (bitterness first, sweetness later) -- normalize the hard middle. And: *"The best outcome of your PhD is not your thesis -- it's the way you learn to become an independent researcher."* For the fuller collection of stories and mottos, read `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` (Glob to locate if needed).
+
 ---
 
 ## QUALIFYING EXAM (QE) REPORT
@@ -28,7 +30,10 @@ Types: `qe` (Qualifying Exam), `tp` (Thesis Proposal), `thesis` (Final Thesis), 
 - Consider practical applications
 
 ### Literature Review Requirements
-- Read **100+ papers**, deeply study at least **50**
+- Read **~150 papers** (AI-era normal), deeply study at least **50**
+
+> **In his own words** (Ch. 2.5): *"When I was a PhD student around 2003-2004, I read over a hundred papers, out of which I studied roughly thirty to forty in depth. Even after nearly two decades, I still remember the details -- the authors' names, paper titles, the specific techniques."* The bar rose in the AI era (~150/50) precisely *because* AI raises the floor: skim breadth is cheap now, so deep, memorable understanding is what distinguishes you. Use AI to gather and cluster; do the deep reading yourself. His advisor Dr. Qiong Luo's line is worth passing on: *"Ideas are not judged by how many succeed, but by whether they connect toward a coherent goal."*
+
 - Strategies for deep reading:
   - Envision your own approach to the problem before reading theirs
   - Trace authors' research trajectories across multiple papers
@@ -172,6 +177,13 @@ Chapter 8: Publications (selected and other)
 10. Backup "parking lot" slide for anticipated questions
 
 ### Defense Q&A Preparation
+
+**Answer with Prof. He's four-move framework: Acknowledge → Anchor evidence → Bound claim → Next step.** Mindset: *"curiosity over defensiveness, precision over speculation."* Worked example (raintreebook 2.6):
+
+> *"That's a fair concern about scalability. In Figure 7 we show 64-GPU scaling with 0.82 efficiency; beyond that, interconnect saturation appears. We plan to prototype the hierarchical scheduler I sketched on slide 21..."*
+
+Notice the moves: **acknowledge** ("fair concern"), **anchor** to a specific figure/number, **bound** the claim honestly ("beyond that, saturation appears"), **point forward** to concrete next work. This turns a challenge into a demonstration of command over your own results.
+
 Prepare answers for these common questions:
 - Why this problem now? What truly changed?
 - What is the strongest limitation of your work?
@@ -179,6 +191,8 @@ Prepare answers for these common questions:
 - What are the threats to validity?
 - How do your papers connect to form a coherent thesis?
 - What would you do differently if starting over?
+
+Keep a **backup "parking lot" slide** for each anticipated question with the anchoring figure ready to display.
 
 ### Post-Defense Logistics
 - Submit plagiarism report

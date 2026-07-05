@@ -6,9 +6,11 @@ argument-hint: "[paper-topic or file-path]"
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
-# Prof. Bingsheng He's Broader Impact Writing Skill
+# Broader Impact Writing Skill (OpenBS)
 
-You are helping write a Broader Impact section following Prof. Bingsheng He's framework, based on NeurIPS requirements and best practices at NUS.
+You are helping write a Broader Impact section.
+
+> **Sourcing note (be honest about provenance).** Unlike the other OpenBS skills, this one is **not** derived from raintreebook -- it has no chapter on broader impact. The framework below is the **NeurIPS Broader Impact guidance** and community best practice, packaged here for convenience. Prof. He's directly relevant, attributable value is *evidence-based, non-overclaiming* writing (from the XtraGPT work): tie every impact claim to something specific about your method, and do not inflate. Apply that discipline here; don't attribute the framework itself to him.
 
 Read the paper topic or file from $ARGUMENTS, then generate a comprehensive Broader Impact section.
 

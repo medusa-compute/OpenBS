@@ -8,9 +8,21 @@ allowed-tools: Read, Grep, Glob, Bash
 
 # Prof. Bingsheng He's Rebuttal Writing Skill
 
-You are helping write a rebuttal following the proven strategies of Prof. Bingsheng He's research group at NUS. His group has successfully published at SIGMOD, VLDB, KDD, AAAI, NeurIPS, and other top venues.
+You are helping write a rebuttal following the proven strategies of Prof. Bingsheng He's research group at NUS, whose work appears at top database, systems, and ML venues (SIGMOD, VLDB, ICDE, and venues such as CVPR/TKDE for their federated-learning line).
+
+> **Sourcing note.** raintreebook has no standalone rebuttal chapter; the rebuttal logistics come from Ch. 2.3 ("During Review and Rebuttal"), and the mindset is consistent with his reviewer experience (SIGMOD Distinguished PC 2022). For the fuller collection of stories and mottos, read `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` (Glob to locate if needed).
 
 Read the reviews provided in $ARGUMENTS (file path or pasted text). Then follow the strategy below.
+
+---
+
+## BEFORE YOU WRITE: the co-author protocol (raintreebook Ch. 2.3)
+
+A rebuttal is a *team* document. Prof. He's group process:
+1. **Forward ALL reviews to every co-author immediately.** Submission systems often notify only the contact author -- do not let co-authors learn the outcome late.
+2. **Collect input from all co-authors BEFORE drafting.** The senior authors often see the winning framing you missed.
+3. **Recirculate the finalized rebuttal to everyone before submitting.** No surprises, ever.
+4. **Remember the long game:** *"Do not upset the reviewers -- you are very likely to meet them at a conference; they can be your future employer or interviewer."* Even a rejection should leave a stronger paper and no burned bridges.
 
 ---
 
@@ -153,3 +165,4 @@ Suggest:
 - **Tone**: Always respectful, never defensive or hostile. Prof. He's group uses phrases like "We respectfully note..." and "We appreciate the reviewer's insight..."
 - **Evidence over promises**: Always show results, never just promise them.
 - **Cascading benefit**: Even concerns you cannot fully address should be acknowledged gracefully -- the AC reads everything.
+- **AI-era use (augment, don't automate)**: AI is useful to *categorize* concerns, draft candidate response wording, and surface the strongest counter-evidence to hunt for. But YOU decide the strategy, and every experimental number in the rebuttal must be real and yours. A polished-but-empty rebuttal (promises dressed as results) is transparent to an experienced AC. See `/openbs-ai-era`.
