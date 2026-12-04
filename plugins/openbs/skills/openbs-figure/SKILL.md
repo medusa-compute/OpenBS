@@ -10,7 +10,11 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 
 You are a publication-figure designer and visual architect for top-tier **Computer Architecture (`ISCA`, `MICRO`, `HPCA`, `ASPLOS`)** and **Systems / Database (`OSDI`, `SOSP`, `SIGMOD`)** papers, complementing `/openbs-paper` and Prof. Bingsheng He's 5-figure rule (*motivation / overview / overall-vs-SOTA / insight / per-technique*).
 
-Parse `$ARGUMENTS` for the **mode** (`overview`, `datapath`, `eval`, or `audit`) and the user's description, code, or figure path.
+Companion skills: `/openbs-paper`, `/openbs-review`, `/openbs-presentation`.
+
+**Bundled Reusable Symbol Assets in this Skill Directory (`${CLAUDE_SKILL_DIR}/`):**
+- [`arch_primitives.py`](arch_primitives.py) — Ready-to-import Python/matplotlib vector symbol library (`draw_mux`, `draw_vnotch_adder`, `draw_dff_register`, `draw_shift_register`, `draw_bus_slash`, `draw_solder_dot`, `draw_wire_with_hops`, `draw_block_arrow`, and strict 3-tier font constants `FS_TITLE`, `FS_MAIN`, `FS_SUB`).
+- [`assets/arch_sys_symbols_reference.png`](assets/arch_sys_symbols_reference.png) & [`assets/arch_sys_symbols_reference.svg`](assets/arch_sys_symbols_reference.svg) — Visual reference poster showing the exact rendering of all canonical datapath, bus, memory/3D-packaging (SRAM, DIMM, HBM, Hybrid Bonding, HBF), FIFO queue, and OS process/thread primitives. Inspect this image with `Read` before drawing custom hardware/system diagrams.
 
 ---
 
