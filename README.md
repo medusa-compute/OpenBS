@@ -29,6 +29,7 @@ The core research workflow chains three skills: **`/openbs-idea` (find an idea) 
 | Skill | Description |
 |-------|-------------|
 | `/openbs-paper` | **Flagship** — write & improve a paper: outline, section-by-section drafting against criteria, polish, pre-submission checklist, and an adversarial reviewer pass |
+| `/openbs-figure` | Design & generate publication-grade **architecture overviews, hardware microarchitecture datapaths, 2.5D/3D memory schematics (HBM/HBF/Hybrid Bonding/DIMM), and evaluation plots** for OSDI/SOSP/SIGMOD/ISCA/MICRO/ASPLOS (strict 3-tier typography, canonical MUX/ALU/Shift-Reg/FIFO/Thread symbols, bit-width slashes, and pre-drawing alignment) |
 | `/openbs-idea-vet` | Rapidly **validate & consolidate** a rough early-stage idea: sharpen it into an "Idea Card", then judge **novelty** (by actually searching related work and measuring the delta vs. the nearest prior work) and **technical contribution** (real research vs. engineering), de-risk with the cheapest tests + a timeboxed checkpoint plan, and give a Go / Refine / Strategic-Withdrawal verdict |
 | `/openbs-idea` | Research ideation, PhD Year 1 survival guide, reading strategies, and building good habits |
 | `/openbs-review` | Review paper drafts using Prof. He's quality checklist, 5-figure rule, and 28-point pre-submission checklist |
