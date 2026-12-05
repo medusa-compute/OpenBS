@@ -13,7 +13,7 @@
 ### 1. Assertion-Evidence Architecture (断言-证据结构：干掉废话标题与文字列表)
 - **The Headline is an Assertion (`<= 14 words`, max 2 lines):** Every slide title MUST be a complete declarative sentence stating the **conclusion or takeaway** of that slide, never a generic topic noun.
   - ❌ **Topic Title:** `"Experimental Results: Graph Random Walk"` or `"Motivation"`
-  - ✅ **Assertion Title:** `"Sentosa achieves up to 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
+  - ✅ **Assertion Title:** `"[System] achieves up to 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
   - ✅ **Assertion Title:** `"Existing GPU implementations utilize < 0.9% of peak memory bandwidth once graphs exceed L2 cache"`
 - **The Body is Visual Evidence (Not Bullet Lists):** 75%–85% of the slide area below the headline must be a diagram, annotated chart, structured comparison table, or step-by-step visual walkthrough. Text on the slide is capped at **3–4 lines (~40–50 words total)**.
 

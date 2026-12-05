@@ -25,7 +25,7 @@ FS_TITLE = 14.0
 FS_MAIN  = 11.2
 FS_SUB   = 9.5
 
-from generate_sentosa_diagram import (
+from arch_primitives import (
     COLORS, draw_box, draw_dff_register, draw_shift_register,
     draw_mux, draw_vnotch_adder, draw_op_circle, draw_solder_dot,
     draw_bus_slash, draw_wire_with_hops, draw_arrow, draw_block_arrow,
@@ -81,7 +81,7 @@ def build_panel_1_datapath(ax):
                         color="#B91C1C", lw=1.6, ls="-")
     ax.text(23.5, 54.0, "1-cycle loop bottleneck", ha="center", va="bottom", fontsize=FS_SUB, color="#B91C1C")
 
-    ax.text(71.5, 69.5, "Feed-Forward Accumulation (Sentosa)", ha="center", va="center",
+    ax.text(71.5, 69.5, "Feed-Forward Accumulation (Pipelined)", ha="center", va="center",
             fontsize=FS_MAIN, fontweight="bold", color=COLORS["fp32_path"])
     draw_arrow(ax, 49.5, 61.5, 56.5, 61.5, color=COLORS["fp32_path"], lw=1.7)
     ax.text(52.5, 62.3, "$h_{j-1}$", ha="center", va="bottom", fontsize=FS_MAIN, fontweight="bold", color=COLORS["fp32_path"])

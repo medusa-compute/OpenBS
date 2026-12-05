@@ -394,7 +394,7 @@ L 120.64896 343.6128
     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #b91c1c" x="138.3264" y="264.654697" transform="rotate(-0 138.3264 264.654697)">1-cycle loop bottleneck</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #6d28d9" x="412.0416" y="181.3337" transform="rotate(-0 412.0416 181.3337)">Feed-Forward Accumulation (Sentosa)</text>
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #6d28d9" x="412.0416" y="181.3337" transform="rotate(-0 412.0416 181.3337)">Feed-Forward Accumulation (Pipelined)</text>
    </g>
    <g id="text_9">
     <!-- $h_{j-1}$ -->

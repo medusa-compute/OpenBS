@@ -37,7 +37,16 @@ Parse `$ARGUMENTS` (or ask the user if ambiguous) to select the exact slide cate
 1. **Assertion-Evidence (A-E) Headlines Only:**
    - Every slide title MUST be a **declarative conclusion sentence (`<= 14 words`, max 2 lines)**, never a topic label.
    - ❌ `"Experimental Results"` / `"Motivation"` / `"Weekly Update"`
-   - ✅ `"Sentosa achieves 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
+   - ✅ `"[System] achieves 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
+
+**Bundled Raw Templates & Visual Assets (in `${CLAUDE_SKILL_DIR}/`):**
+- `assets/slide_layouts_reference.png` & `.svg` — 16:9 visual reference sheet showing the 6 flagship Assertion-Evidence slide layouts.
+- `slide_primitives.py` & `generate_slide_cheatsheet.py` — Reusable `python-pptx` slide builder and `matplotlib` visual layout generator.
+- `templates/weekly_sync_template.pptx` — Native 16:9 PowerPoint starter deck for Weekly Advisor Sync (`BLUF` Scorecard, Diagnostic Plot, Root-Cause Troubleshooting Matrix, Decision Matrix, Next Week Plan).
+- `templates/conference_talk_template.pptx` — Native 16:9 PowerPoint starter deck for 20-min Conference Paper Talk (Title+Tagline, 4-Strip Executive Summary, Prior-Art `✓/✗` Survey, Progressive Spotlight Architecture, 1-Toy-Input Walkthrough, Callout-Welded Results, 3-Bullet Conclusion).
+- `templates/thesis_defense_template.pptx` — Native 16:9 PowerPoint starter deck for QE/TP/PhD Defense (**Museum Panorama 3-Layer Map**, Examiner Feedback Response Table, and 4-Move Q&A Backup Slide).
+- `templates/beamer_assertion_evidence.tex` — Ready-to-compile 16:9 LaTeX Beamer template with `\ExecStrip` and Spotlight macros.
+- `templates/marp_academic_template.md` — Ready-to-render 16:9 Marp / Slidev Markdown slide template.
    - ✅ `"BLUF: FP8 datapath synthesis passed at 450 MHz, but HBM bank conflict blocks 64-node scaling"`
 2. **Strict Visual-to-Text Budget (`< 50 words` per slide):**
    - Maximum **3–4 lines of text** (~40–50 words) on any slide.
