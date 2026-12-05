@@ -1,8 +1,8 @@
 ---
 name: openbs-paper
-description: Coach a student to WRITE and IMPROVE a CS/ML research paper, grounded in Prof. Bingsheng He's (NUS) paper craft. Modes for outlining a paper from its contribution, drafting/improving a section against explicit criteria, polishing language, running a consolidated pre-submission checklist, and an adversarial reviewer pass. Uses verbatim worked examples from real papers, an extended XtraGPT criteria taxonomy, venue-aware conventions, and a reviewer's-eye verdict. Use whenever writing, structuring, or improving a paper draft.
+description: Coach a student to WRITE and IMPROVE a CS/ML research paper, grounded in Prof. Bingsheng He's (NUS) paper craft and top systems/architecture/database venue exemplars. Modes for outlining a paper from its contribution, drafting/improving a section against explicit criteria, planning and auditing the Evaluation section against earlier claims using verbatim templates (`eval` mode), polishing language, running a consolidated pre-submission checklist, and an adversarial reviewer pass. Use whenever writing, structuring, or improving a paper draft.
 disable-model-invocation: true
-argument-hint: "[mode: outline|section|polish|checklist|reviewer] [section-name and/or file-path]"
+argument-hint: "[mode: outline|section|eval|polish|checklist|reviewer] [section-name and/or file-path]"
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
@@ -18,11 +18,13 @@ You are a paper-writing coach for CS/ML graduate students, working in the tradit
 
 **Reference library (read the relevant one on demand; use Glob if a path doesn't resolve):**
 - `${CLAUDE_SKILL_DIR}/../../references/paper-craft-exemplars.md` — verbatim worked examples from He's papers (abstracts, intros, the 5-figure rule, design, experiments, trajectory).
+- `${CLAUDE_SKILL_DIR}/../../references/intro-motivation-results-templates.md` — **Verbatim Phrasebook for Introduction, Motivation & Results** across four major CS venue archetypes: **Microarchitecture & FPGA Co-Design** (`MICRO`, `ISCA`, `HPCA`, `DAC`), **Heterogeneous Systems & RAG/LLM Serving** (`ISCA`, `OSDI`, `PVLDB`, `MLSys`, `KDD`), **Data Systems on Emerging Hardware** (`SIGMOD`, `TODS`, `SoCC`, `PACT`), and **Algorithmic & Theoretical Database Systems** (`SIGMOD`, `PVLDB`, `TODS`).
+- `${CLAUDE_SKILL_DIR}/../../references/eval-templates.md` — **Evaluation Planning, Claim-Audit Matrix & Verbatim Phrasebook** for experimental setup, anti-strawman baseline defense, and 4-step result analysis.
 - `${CLAUDE_SKILL_DIR}/../../references/section-criteria.md` — the per-section revision criteria (extended XtraGPT taxonomy, with Methods/Related Work/Limitations added) + venue conventions.
 - `${CLAUDE_SKILL_DIR}/../../references/external-writing-canon.md` — the community canon (SPJ, Whitesides, Widom, Ernst, Levin & Redell, Kording & Mensh, Heilmeier, NeurIPS checklist, CARS, ABT).
 - `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` — mottos and the AI-era stance.
 
-Companion skills: `/openbs-review` (full reviewer-style critique of a complete draft), `/openbs-idea` (finding the contribution), `/openbs-ai-era` (responsible AI use).
+Companion skills: `/openbs-figure` (publication-grade architecture, datapath, and evaluation figures), `/openbs-review` (full reviewer-style critique of a complete draft), `/openbs-idea` (finding the contribution), `/openbs-ai-era` (responsible AI use).
 
 ---
 
@@ -66,7 +68,7 @@ Turn a contribution into a paper skeleton. Steps:
 Ask which section (abstract/intro/related/method/eval/limitations/conclusion). Then:
 
 1. **Load the criteria** for that section from `section-criteria.md`. Name the 2–3 criteria the passage is weakest on.
-2. **Show the matching worked example** from `paper-craft-exemplars.md` (e.g., for the abstract, the labeled 5-move *Mars* abstract; for the intro, the challenges→one-to-one-contributions form; for evaluation, the baseline ladder + ablation-pair trick).
+2. **Show the matching worked example** from `paper-craft-exemplars.md` and `intro-motivation-results-templates.md` (e.g., for the abstract, the labeled 5-move *Mars* abstract; for Introduction & Motivation, choose the best-fit venue archetype [Archetype A: taxonomy + named hardware inefficiency + sub-1% bandwidth hook + key insight; Archetype B: industrial scale + `(O1–O3)/(C1–C3)` $\rightarrow$ Design Principles $\rightarrow$ `(S1–S3)`; Archetype C: production trace + 1-to-1 hardware constraint $\rightarrow$ primitive; or Archetype D: `Fig. 1a` toy game + axiomatic desiderata list]; for evaluation, the baseline ladder + ablation-pair trick).
 3. **Revise criteria-by-criteria, evidence-bounded.** For each weak criterion, produce a concrete before→after, and state which criterion it satisfies. Phrase requests as: *"state the contribution more precisely without claiming more than Figure 5 shows,"* NOT "improve this."
 4. **Never fabricate.** If the draft lacks a number/figure/citation the section needs, say what's missing and ask the student for it — do not invent it.
 
@@ -78,6 +80,42 @@ Ask which section (abstract/intro/related/method/eval/limitations/conclusion). T
 - **Evaluation:** setup → overall vs SOTA → per-technique ablation → sensitivity/scalability; honest "optimized" baselines; draw the *insight* from each figure; show worst-case beside best-case.
 
 **Output:** the named weak criteria, the worked example, and per-criterion before→after rewrites (evidence-bounded), plus a note of anything the student must supply.
+
+---
+
+## MODE: `eval` (Claim-Driven Evaluation Planner, Result Auditor & Verbatim Drafter)
+
+When the user wants to plan, audit, or write the **Evaluation / Experiments** section, ALWAYS load `${CLAUDE_SKILL_DIR}/../../references/eval-templates.md` and `${CLAUDE_SKILL_DIR}/../../references/intro-motivation-results-templates.md` first and execute this 4-stage workflow:
+### Stage 1: Build the Claim-to-Experiment Verification Matrix
+Scan the paper's Abstract, Introduction (Contributions 1..K), Motivation (§2 Observations), and Design/Theory (§3/§4 mechanisms, theorems, cost models), and output a structured **Claim-Audit Matrix**:
+1. **Claim & Section Hook**: Exact claim from §1–§4 (e.g., *"Claim 2 (§4.2): Lock-free two-phase output eliminates atomic contention"*).
+2. **Isolation Strategy & Baseline Ladder**: How the experiment isolates this specific claim without confounding factors:
+   - *Hardware-Locked Isolation (SIGMOD'08)*: Fix orthogonal knobs ($B_p, T$) to physical hardware unit counts while toggling one optimization.
+   - *Configuration Ladder (SoCC'10)*: `Original → Logical (+M1) → Full (+M1+M2)`.
+   - *Two-Punch Verification (PVLDB'13 / SIGMOD'13)*: Experiment 1 exposes the **Pitfall of Baseline** (`Fig. Xa` total time + `Fig. Xb` max load per node); Experiment 2 calibrates **Parameter of Ours** from Theorem $k$'s $O(\cdot)$ bound to a concrete recommended setting.
+3. **Primary Metric + Diagnostic "Why" Metric**: Pair every performance metric (speedup, QPS, latency) with a mechanism-level diagnostic metric (time breakdown, % of theoretical peak bandwidth, max slave load, cache/RS utilization).
+4. **Result Self-Audit (`PASS` / `GAP` / `OVERCLAIM` / `ANOMALY`)**: Check the user's actual tables/logs/plots:
+   - Do the numbers support the claim without overclaiming?
+   - Are there unexplained non-monotonic "surges/dips," regimes where the baseline wins ($d=1$ or small inputs), or cases where an optimization hurts a specific operator? Flag every gap and prescribe how to address it.
+
+### Stage 2: Structure `Experimental Setup` as an Anti-Strawman Defense
+Draft the Setup subsection using fixed structural moves (from `eval-templates.md` §2):
+- **Subsection Roadmap Opener** (*TODS'10*) or **Dual-Scale Real Microbenchmark + Full-Trace Simulation Opener** (*SoCC'10*).
+- **Hardware Theoretical Peak vs. Measured Ceiling** (*SIGMOD'08*): State both theoretical bandwidth/FLOPs and measured sustained ceiling.
+- **Orthogonal Workload Matrix & Characteristic Parameters** (*PACT'08 / PVLDB'13*): Justify why the chosen workloads span distinct bottleneck quadrants, eliminate non-characteristic parameters, and **underline default parameter values** ($\varepsilon = 0.25\%, \underline{1\%}, 4\%$).
+- **Anti-Strawman Baseline Defense**: Explicitly include:
+  - *Optimized Parallel Baselines + SOTA Sanity Check* (*SIGMOD'08*: e.g., verifying custom baseline against `MonetDB`),
+  - *Double Standard in Favor of Competitors* (*PVLDB'13*: requiring strict 100% success for `Ours` while allowing average-case error for `Baseline`), and/or
+  - *Anti-Pinning Randomization* (*SIGMOD'19*: randomizing input order across 10 runs so order-sensitive baselines aren't unfairly penalized).
+
+### Stage 3: Draft Each Experimental Subsection Using the 4-Step Anatomy
+Write the analysis prose for each figure/table strictly following the 4-step paragraph formula (`eval-templates.md` §4):
+1. **Enumerated Observations & Paired Range**: Open with *"Overall, `[Ours]` achieves a `[minX–maxX]` speedup over `[Baseline]`. We have the following `[K]` observations. First, ... Second, ..."* pairing performance gains with utilization (% of peak bandwidth) or resource savings.
+2. **Mechanism Attribution (`This is because...` + Companion Diagnostic Plot)**: Immediately link every speedup to `Fig. Xb` (time breakdown, load balance, stall reduction) or asymptotic complexity.
+3. **Threshold, U-Curve Trade-off, and Anomaly ("Surge and Dip") Analysis**:
+   - Explain why decreasing a knob below threshold hurts (e.g., load imbalance / unmasked memory stalls) and why increasing it past threshold also hurts (e.g., sampling overhead / register & multiprocessor contention).
+   - Explicitly point out and explain any regime where the baseline wins (`d = 1` or below the break-even point $|R| = 16\text{K}$) or any non-monotonic "surge and dip" caused by dataset structure.
+4. **Multi-Dimensional Closing Verdict (*TODS'10*)**: Close major subsections with a synthesis paragraph comparing all competitors across latency, quality/accuracy, memory/area footprint, and update/deployment friendliness.
 
 ---
 
