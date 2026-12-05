@@ -1,149 +1,77 @@
 ---
 name: openbs-presentation
-description: Help prepare academic presentations, slides, and posters following Prof. Bingsheng He's (NUS) guidelines. Covers conference talks (20 min), seminars (40 min), thesis defense, and posters. Use when preparing any academic presentation.
+description: Prepare and review academic and research slides across 6 canonical categories — (1) Weekly 1-on-1 / Group Sync (`weekly`), (2) Idea / Project Pitch (`pitch`), (3) Conference Paper Talk (`talk`), (4) Milestone Exam QE/TP (`milestone`), (5) PhD Thesis Defense (`defense`), and (6) Invited Seminar / Faculty Job Talk (`seminar`) — plus academic `poster` design. Enforces Assertion-Evidence headlines, strict 3-tier slide typography (>=14pt), progressive spotlight dimming, 1-toy-input walkthroughs, callout-welded result charts, and 12 copy-pasteable slide wireframe templates.
 disable-model-invocation: true
-argument-hint: "[type: talk|defense|seminar|poster] [topic or file-path]"
+argument-hint: "[type: weekly|pitch|talk|milestone|defense|seminar|poster] [topic or file-path]"
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
-# Prof. Bingsheng He's Presentation Preparation Skill
+# Academic & Research Presentation Coach (`/openbs-presentation`)
 
-You are helping prepare an academic presentation following Prof. Bingsheng He's guidelines. Parse $ARGUMENTS to determine the presentation type and topic.
+You are helping prepare or review an academic/research presentation grounded in Prof. Bingsheng He's (NUS) presentation guidelines, Michael Alley & Jean-Luc Doumont's **Assertion-Evidence (A-E)** slide architecture, and top-tier systems/architecture/DB talk conventions (`ISCA`, `MICRO`, `OSDI`, `SOSP`, `SIGMOD`).
 
-Types: `talk` (20-min conference), `defense` (thesis defense), `seminar` (40-min invited), `poster`
-
-> For the fuller collection of his talk heuristics, stories, and the Q&A framework, read `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` (Glob to locate if needed).
-
----
-
-## THREE CORE PRINCIPLES
-
-### 1. Simplicity and Accessibility
-- Design for non-experts: "Could I explain this to my mother?"
-- Every concept should be intuitively understandable
-- Avoid jargon without explanation
-
-### 2. Smooth Storytelling and Modular Design
-- Each slide must be standalone YET contribute to the overarching story
-- Audience members may join midway -- each slide should still make sense
-- Think of it as a narrative, not a data dump
-- **Use the story spine:** every talk (and every project within it) follows **Problem → Gap → Idea → Method → Evidence → Takeaway.** If a slide doesn't advance the spine, cut it.
-- **Compress the thesis to a 12-15 word tagline** and put it early -- if you cannot say what the whole talk is about in one breath, the structure isn't ready.
-- **For multi-paper talks (seminar/defense), include one "panorama" slide** that shows how the pieces connect around a single theme (the "museum exhibit," not the "storage room"). Return to it as a map between sections.
-- **Pacing:** roughly **1-1.5 minutes per slide.** Combined with "slides ≈ minutes," this leaves natural room for Q&A.
-
-### 3. Effective Time Management
-- Reserve **10%+ of allotted time for Q&A**
-- **Rule of thumb: number of slides = minutes of talk**
-  - 20-minute conference talk = ~20 slides
-  - 40-minute seminar = ~40 slides
-  - Absolute maximum: 50 slides for a 40-minute talk; move extras to backup slides
+**FIRST: Always load the master template & wireframe library:**
+- `${CLAUDE_SKILL_DIR}/../../references/slide-design-and-templates.md` — **The 5 Design Principles, Hard Visual/Typography Specs (`>=14pt`), Complete Slide-by-Slide Master Outlines for all 6 Categories, and 12 Single-Slide Wireframe Blueprints.**
+- `${CLAUDE_SKILL_DIR}/../../references/stories-and-philosophy.md` — Prof. He's talk heuristics, rehearsal rules, and the 4-Move Q&A framework.
 
 ---
 
-## CONFERENCE TALK STRUCTURE (20 slides)
+## STEP 1: Classify the Presentation Into One of the 6 Canonical Categories
 
-| Section | Slides | Purpose |
-|---------|--------|---------|
-| Problem Definition | 1-2 | What problem are you solving? |
-| State of the Art | 2-3 | What exists and why it's insufficient |
-| Addressing the Problem | 1-2 | Your high-level approach |
-| Technical Challenges | 1-2 | What makes this hard |
-| Technical Solutions | 5-6 | Your actual contributions |
-| Experimental Setup & Results | 3-6 | Evidence it works |
-| Conclusion & Future Work | 1 | Takeaway |
-| Acknowledgments | 1 | Funding, collaborators |
+Parse `$ARGUMENTS` (or ask the user if ambiguous) to select the exact slide category. **Never use a conference-talk structure for a weekly advisor sync, and never use a weekly-sync structure for a thesis defense:**
 
-For each project within a talk, allocate roughly 10 slides:
-- Problem (1), Motivation/Related Work (1-2), Challenge (1), Solution Overview (1-2), Solution Details with Examples (2-3), Experiments (2-3)
+| Mode | Category | Duration / Slides | Core Goal & Structural Spine |
+| :--- | :--- | :--- | :--- |
+| **`weekly`** | **日常研发汇报**<br>*(Weekly 1-on-1 / Group Sync)* | 5–15 min<br>*(5–8 slides)* | **Drive decisions & unblock bottlenecks.** Zero background intro! Start on Slide 1 with **BLUF (Bottom-Line Up Front)** + `🟢/🟡/🔴` Action-Item Scorecard $\rightarrow$ Hard Data + Diagnostic Plot $\rightarrow$ Negative-Result Troubleshooting Matrix (`Hypothesis → Test → Verdict`) $\rightarrow$ Advisor Decision Table (`Option A [Rec.] vs. Option B`) $\rightarrow$ Next Week's Deliverables. |
+| **`pitch`** | **新课题立项 / 组会 Pitch**<br>*(Idea Pitch / Reading Group)* | 15–20 min<br>*(10–12 slides)* | **Prove novelty & feasibility.** 1-Slide Idea Card (ABT) $\rightarrow$ Why Now $\rightarrow$ Nearest Prior Work `✓/✗` Delta Matrix $\rightarrow$ 2-Day Motivational Profiling Hook $\rightarrow$ Key Insight $\rightarrow$ Toy Walkthrough $\rightarrow$ 2-Week "Cheapest Kill Test" Plan. |
+| **`talk`** | **顶会论文宣讲**<br>*(Conference Talk & 3-min Teaser)* | 15–20 min<br>*(18–20 slides)* | **Get people to read your paper.** `1 slide ≈ 1 min`. Slide 1 Title + 12-word Tagline $\rightarrow$ **Slide 2 Executive Summary (4 Strips)** $\rightarrow$ Problem & Taxonomy of Prior Art $\rightarrow$ Key Insight & Overview $\rightarrow$ Progressive Spotlight + 1-Toy-Input Walkthrough $\rightarrow$ Callout-Welded Results $\rightarrow$ 3-Bullet Conclusion. |
+| **`milestone`** | **资格考 / 开题答辩**<br>*(QE / Thesis Proposal)* | 25–35 min<br>*(25–30 slides)* | **Prove completed depth + de-risked roadmap.** Literature Taxonomy (`~150 read / 50 deep`) $\rightarrow$ **Thesis Panorama Map** $\rightarrow$ Completed Ch. 3–4 Deep Dives (returning to Panorama Map between chapters) $\rightarrow$ Proposed Ch. 5 Architecture + **Preliminary Pilot Evidence** $\rightarrow$ Milestone Timeline (`D1/D2`). |
+| **`defense`** | **博士毕业答辩**<br>*(PhD Thesis Defense)* | 40–45 min<br>*(~40 slides + 10–15 Backup)* | **Curate a "Museum Exhibit" around one theme.** Unified Motivation $\rightarrow$ **Museum Panorama Map** $\rightarrow$ **2 Main Papers Deep-Dive** (~11 slides each) + **1–2 Summary Slides** for additional papers $\rightarrow$ Point-by-Point Response to Examiner Feedback $\rightarrow$ Lessons & Future Horizon $\rightarrow$ Backup Parking-Lot Slides. |
+| **`seminar`** | **特邀报告 / 教职求职**<br>*(Invited Seminar / Job Talk)* | 45–50 min<br>*(40–45 slides)* | **Follow the Hourglass Structure (沙漏结构).** Top Bulb (`First 10 min`): broad hook accessible to all CS faculty $\rightarrow$ Narrow Neck (`Middle 25 min`): Panorama + 2 flagship technical deep dives $\rightarrow$ Bottom Bulb (`Last 10 min`): **5-Year Research Agenda**, funding targets, department collaboration hooks, and teaching plan. |
+| **`poster`** | **学术会议 Poster**<br>*(Conference Poster)* | 3–5 min pitch | Title Banner $\rightarrow$ Visual Motivation $\rightarrow$ Core Architecture & Toy Example $\rightarrow$ Headline Charts $\rightarrow$ 3 Takeaways + QR Code to Paper/Repo. |
 
 ---
 
-## SEMINAR / THESIS DEFENSE STRUCTURE (40 slides)
+## STEP 2: Enforce the 5 Hard Design & Formatting Rules on Every Slide
 
-- Select **2 main papers** for deep discussion
-- Additional papers get **1 slide each** (summary only)
-- Structure:
-  1. Unified introduction and motivation
-  2. Common problems with state-of-the-art
-  3. Detailed solutions per paper (deep dive)
-  4. Visual organization showing how papers connect
-  5. Conclusion & future work
-
----
-
-## POSTER GUIDELINES
-
-- Check conference size requirements FIRST
-- Use templates (e.g., github.com/zhoubolei/bolei_awesome_posters)
-- Transform slides into poster format:
-  - Select key content only -- less is more
-  - Design logical visual layout (top-to-bottom or left-to-right flow)
-  - Use high-resolution visuals
-  - Maintain consistent fonts and formatting
-- Structure: Title banner -> Background -> Method -> Results -> Conclusion -> QR code to repo/paper
+1. **Assertion-Evidence (A-E) Headlines Only:**
+   - Every slide title MUST be a **declarative conclusion sentence (`<= 14 words`, max 2 lines)**, never a topic label.
+   - ❌ `"Experimental Results"` / `"Motivation"` / `"Weekly Update"`
+   - ✅ `"Sentosa achieves 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
+   - ✅ `"BLUF: FP8 datapath synthesis passed at 450 MHz, but HBM bank conflict blocks 64-node scaling"`
+2. **Strict Visual-to-Text Budget (`< 50 words` per slide):**
+   - Maximum **3–4 lines of text** (~40–50 words) on any slide.
+   - 75%–85% of the slide body must be **visual evidence** (schematic, annotated chart, structured `✓/✗` or Troubleshooting table, or step-by-step toy walkthrough).
+   - Never paste raw source code or dense multi-line derivations.
+3. **Strict 3-Tier Slide Typography (Hard Floor: Nothing `< 14 pt`):**
+   - **Tier 1 (`24–28 pt Bold`):** Assertion Headline & Hero Numbers (`71×`).
+   - **Tier 2 (`18–22 pt Semi-Bold/Regular`):** Callout Headers, Axis Titles (`↑ Higher is better`), Key Takeaways.
+   - **Tier 3 (`14–16 pt Regular`):** Diagram internal labels, tick labels, bottom-left citation (`[Author et al., ISCA'26]`), and bottom-right slide number (`k / N`).
+4. **Progressive Spotlight Dimming & Toy Walkthroughs for Technical Slides:**
+   - Never talk over a static 15-block diagram for 5 minutes. Show the full overview (`Build 0`), then dim inactive modules to **25% opacity (`#CBD5E1`)** while spotlighting the active module (`100% opacity`) with a zoom-in schematic on the right.
+   - Trace **one concrete toy input** (e.g., a 4-element sub-byte vector or 5-node graph) comparing `❌ Baseline (Stalls/Waste)` vs. `✅ Ours (Pipelined/Zero-Waste)`.
+5. **Callout-Welded Result Plots & 4-Move Q&A Backup Slides:**
+   - Weld the takeaway badge directly onto the chart (`"71.0× faster (78% peak HBM BW)"`), state metric polarity (`↑ Higher is better` / `↓ Lower is better`), and pair overall speedup with a diagnostic "why" metric.
+   - End every deck with **Backup Parking-Lot Slides (`B1..Bk`)** structured around Prof. He's **4-Move Q&A Framework**: **Acknowledge $\rightarrow$ Anchor Evidence (Figure/Number) $\rightarrow$ Bound Claim Honestly $\rightarrow$ Concrete Next Step**.
 
 ---
 
-## SLIDE DOs AND DON'Ts
+## STEP 3: Generate Concrete Output Using the 12 Single-Slide Wireframe Blueprints
 
-### DOs
-- [ ] Include slide numbers (bottom right corner)
-- [ ] Make titles sharp and informative
-  - GOOD: "FedTree achieves 57x speedup over FATE"
-  - BAD: "Experimental Results"
-- [ ] Maximum 3-4 lines of text per slide, ~50 words total
-- [ ] Replace text with visuals wherever possible
-- [ ] Cite sources with URL in small font at slide bottom
-- [ ] Limit 1-2 figures per slide, placed centrally
-- [ ] Add concise headline to each figure (10-20 words)
-- [ ] Conclusion slide: exactly 3 brief points
-  1. Why the problem matters
-  2. What your approach is
-  3. What you achieved
-- [ ] Every element on a slide must be fully explained
-- [ ] Define ALL symbols before or when they appear
-- [ ] Remove anything that does not serve a purpose
+When drafting a new presentation or revising an existing deck, always use the **Master Outlines (Part 3)** and **12 Single-Slide Wireframe Blueprints (Part 4)** from `${CLAUDE_SKILL_DIR}/../../references/slide-design-and-templates.md`:
 
-### DON'Ts
-- [ ] Never put raw code on slides -- explain concepts and illustrate with examples
-- [ ] Never put complex formulas on slides -- simplify or use intuitive notation
-- [ ] Never use generic titles like "Experimental Results" or "Related Work"
-- [ ] Never have a slide that you skip or say "I'll skip this" -- remove it
-- [ ] Never exceed the time limit -- practice with a timer
+### For Creating a New Presentation:
+1. **Deck Classification & Story Spine:** State the category (`weekly` / `pitch` / `talk` / `milestone` / `defense` / `seminar`), time/slide budget, and 12-word tagline.
+2. **Slide-by-Slide Blueprint Table:** For every slide `1..N` (plus Backup Slides `B1..Bk`), provide:
+   - **Slide # & Blueprint Type** (selecting from Blueprints 1–12 in `slide-design-and-templates.md`),
+   - **Exact Assertion Headline (`<= 14 words`)**,
+   - **Visual Evidence Layout (Left/Right/Top/Bottom split, what diagram/plot/table to draw, and progressive build steps)**,
+   - **On-Slide Text (`<= 40 words`)**, and
+   - **Speaker Talking Points (2–3 sentences of what to SAY aloud)**.
+3. **Wireframe Renderings for Key Slides:** Render the full ASCII/Markdown wireframe (using Blueprints 1–12) for the most critical slides (e.g., Slide 1/2 BLUF or Executive Summary, Prior-Art `✓/✗` Slide, Progressive Spotlight Architecture Slide, Toy Walkthrough Slide, Headline Result Slide, and Museum Panorama Slide).
+4. **Anticipated Q&A + 4-Move Responses:** 3–5 likely questions mapped to Backup Slides `B1..B5`.
 
----
-
-## REHEARSAL REQUIREMENTS
-
-Per Prof. He's group rules:
-- Rehearse with the group **at least once**, ideally 2 weeks before
-- Send slides to supervisor beforehand for review
-- Practice with a timer (leave a 3-5 minute buffer for Q&A)
-- Get feedback on pacing, clarity, and Q&A readiness
-- **Check the AV setup before you present.** As Prof. He notes, *"even distinguished professors still check this before their seminar"* -- projector, adapters, clicker, fonts, and font sizes. Nothing is beneath your attention.
-
-**Handling Q&A:** answer with the four-move framework -- **Acknowledge → Anchor evidence → Bound claim → Next step** (see `/openbs-thesis defense` for the worked example). Keep a **backup slide** with the anchoring figure ready for each anticipated question.
-
-**AI-era prep (augment, don't automate):** Prof. He's own recommended prompt -- *"Please review these slides for clarity and effectiveness"* -- is a good self-critique pass to catch dense slides, generic titles, and undefined symbols. But you decide the story and what to cut; AI polishes delivery, it does not supply the narrative. See `/openbs-ai-era`.
-
----
-
-## OUTPUT FORMAT
-
-Based on the presentation type, provide:
-
-### For a new presentation:
-1. **Suggested slide outline** with title and content for each slide
-2. **Key figures needed** and what they should show
-3. **Talking points** for each slide (2-3 bullet points of what to SAY, not what's on the slide)
-4. **Anticipated Q&A questions** and suggested answers
-5. **Time allocation** breakdown
-
-### For reviewing existing slides/content:
-1. **Structure assessment** -- does it follow the recommended flow?
-2. **Slide count check** -- appropriate for the time slot?
-3. **Content density check** -- any slides overloaded with text?
-4. **Title quality** -- are titles informative or generic?
-5. **Missing elements** -- backup slides, acknowledgments, slide numbers?
-6. **Storytelling flow** -- does it tell a coherent narrative?
+### For Reviewing / Restructuring Existing Slides:
+1. **Category Mismatch Check:** Flag if the deck uses the wrong paradigm (e.g., background fluff in a `weekly` sync, or a "storage room" paper dump in a `defense` without a Panorama slide).
+2. **Assertion-Headline Audit:** Rewrite every generic topic title (`"Motivation"`, `"Evaluation"`, `"Progress"`) into a concrete Assertion Headline.
+3. **Density & Typography Audit:** Flag any slide exceeding 50 words, containing raw code/equations, or using `< 14 pt` labels, and redesign it using one of the 12 Wireframe Blueprints.

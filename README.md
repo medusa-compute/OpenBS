@@ -4,12 +4,13 @@ Best Skills from Prof. Bingsheng He's daily research experience — packaged as 
 
 ## Flagship: `/openbs-paper` — the research-paper writing coach
 
-The centerpiece skill. It **coaches you to write and improve** a CS/ML paper (not just critique a finished one), with five modes:
+The centerpiece skill. It **coaches you to write and improve** a CS/ML paper (not just critique a finished one), with six modes:
 
 | Mode | What it does |
 |------|--------------|
 | `outline` | Turn your one-sentence contribution into a paper skeleton (story spine, refutable contribution list, section + page budget, the 5 planned figures) |
 | `section` | Write/improve one section against explicit criteria, using **verbatim worked examples from Prof. He's real papers** |
+| `eval` | **Claim-driven Evaluation planner, result auditor & verbatim drafter** — maps every earlier claim/theorem to an isolated experiment, audits your numbers/plots for gaps or anomalies, and drafts the Evaluation section using **verbatim sentence templates from top systems, architecture, and database papers** |
 | `polish` | Line-level clarity pass (active voice, one-term-per-concept, figures that stand alone) |
 | `checklist` | A single consolidated pre-submission gate (contribution, structure, figures, evidence, reproducibility, mechanics) |
 | `reviewer` | Adversarial "how would Reviewer 2 attack this?" — a 3-minute-skim verdict with the top rejection risks |
@@ -37,7 +38,7 @@ The core research workflow chains three skills: **`/openbs-idea` (find an idea) 
 | `/openbs-rebuttal` | Write conference paper rebuttals with structured response strategies |
 | `/openbs-camera-ready` | Camera-ready preparation: plagiarism checks, formatting, references, and 18 automated checks |
 | `/openbs-thesis` | Guide QE reports, Thesis Proposals, and Final Theses |
-| `/openbs-presentation` | Prepare conference talks, seminars, thesis defenses, and posters |
+| `/openbs-presentation` | Prepare & review **6 categories of academic/research slides** (`weekly` 1-on-1 sync, `pitch` new idea, `talk` 20-min conference talk, `milestone` QE/TP, `defense` PhD defense, `seminar` / faculty job talk, plus `poster`) using Assertion-Evidence headlines, progressive spotlight builds, and **12 single-slide wireframe templates** |
 | `/openbs-conference` | Conference attendance prep with the 5-5-5 networking framework |
 | `/openbs-collaboration` | Research collaboration, industry partnerships, and intern management |
 | `/openbs-job-search` | Academic job search: applications, statements, job talks, interviews, and negotiation |
@@ -49,6 +50,9 @@ The core research workflow chains three skills: **`/openbs-idea` (find an idea) 
 `/openbs-paper` and the other craft skills (`/openbs-review`, `/openbs-idea`, `/openbs-thesis`, `/openbs-presentation`, `/openbs-rebuttal`) are grounded in **verbatim worked examples from Prof. He's own papers** — e.g. the 5-move *Mars* abstract, the "First/Second/Third" one-to-one contributions form, the ablation-pair figure trick, and honest baseline ladders — rather than abstract rules alone. The full library lives in [`plugins/openbs/references/`](plugins/openbs/references):
 
 - [`paper-craft-exemplars.md`](plugins/openbs/references/paper-craft-exemplars.md) — writing craft (abstracts, intros, the 5-figure rule, design, experiments, trajectory) drawn from his SIGMOD/PACT/TODS/SC papers, with source URLs.
+- [`intro-motivation-results-templates.md`](plugins/openbs/references/intro-motivation-results-templates.md) — **Verbatim Phrasebook for Introduction, Motivation & Results** across four major CS paper archetypes: **Microarchitecture & FPGA Co-Design** (`MICRO`, `ISCA`, `HPCA`, `DAC`), **Heterogeneous Systems & RAG/LLM Serving** (`ISCA`, `OSDI`, `PVLDB`, `MLSys`, `KDD`), **Data Systems on Emerging Hardware** (`SIGMOD`, `TODS`, `SoCC`, `PACT`), and **Algorithmic & Theoretical Database Systems** (`SIGMOD`, `PVLDB`, `TODS`).
+- [`eval-templates.md`](plugins/openbs/references/eval-templates.md) — **Claim-to-Experiment planning matrix, automatic result-audit rules, and verbatim sentence templates** for experimental setup, anti-strawman baseline defense, theorem-to-practice calibration, and 4-step result attribution.
+- [`slide-design-and-templates.md`](plugins/openbs/references/slide-design-and-templates.md) — **Academic & Research Slide Design Canon**: 5 core design principles (Assertion-Evidence, Slide-2 Executive Summary, Progressive Spotlight Dimming, Toy Walkthroughs, Callout-Welded Plots), hard visual/typography specs (`>= 14pt`), complete slide-by-slide outlines for **6 slide categories**, and **12 copy-pasteable single-slide wireframe blueprints**.
 - [`section-criteria.md`](plugins/openbs/references/section-criteria.md) — the per-section revision criteria: the [XtraGPT](https://arxiv.org/abs/2505.11336) 20-criteria taxonomy (from his own group) **extended** with the Methods / Related Work / Limitations criteria it omits, plus venue conventions.
 - [`external-writing-canon.md`](plugins/openbs/references/external-writing-canon.md) — a deduplicated, source-tagged distillation of the community canon: Simon Peyton Jones, Whitesides, Widom, Ernst, Levin & Redell, Kording & Mensh, the Heilmeier Catechism, the NeurIPS author checklist, Swales/CARS, and ABT.
 - [`stories-and-philosophy.md`](plugins/openbs/references/stories-and-philosophy.md) — the war stories, metaphors, mottos, mentorship voice, and AI-era stance behind the advice.
