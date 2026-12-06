@@ -32,36 +32,35 @@ Parse `$ARGUMENTS` (or ask the user if ambiguous) to select the exact slide cate
 
 ---
 
-## STEP 2: Enforce the 5 Hard Design & Formatting Rules on Every Slide
+## STEP 2: Enforce the 5 Authentic Visual & Structural Rules on Every Slide
 
-1. **Assertion-Evidence (A-E) Headlines Only:**
-   - Every slide title MUST be a **declarative conclusion sentence (`<= 14 words`, max 2 lines)**, never a topic label.
-   - ❌ `"Experimental Results"` / `"Motivation"` / `"Weekly Update"`
-   - ✅ `"[System] achieves 71× speedup over GPU baselines by eliminating HBM random-access stalls"`
+1. **Master Chrome: Left Vertical Navy Bar + Top Orange Idea Banner + Bottom Navy Takeaway Banner:**
+   - **Header:** Left vertical Navy bar (`#003570`, `L=0.50", T=0.35", W=0.09", H=0.62"`) + bold title (`24–28pt`) + either a 1-line task premise subtitle (`17–18pt`) or a full-width **Orange Key-Idea Banner** (`#EF7C00`, `L=0.60", T=1.18", W=12.13", H=0.56"`, white `18pt Bold`: *"★ Idea: process the lists in compressed form — sorted neighbor IDs share high bits"*).
+   - **Bottom Takeaway Banner:** Full-width **NUS Navy Takeaway Bar** (`#003D7C`, `L=0.60", T=6.16", W=12.13", H=0.58"`, white `18–20pt Bold`) on every slide to state the 1-line conclusion.
+   - **Footer Progress Bar:** Thin rule at `T=6.88"` (`#D9DFE6`), bottom-left dot-separated progress bar (`Motivation · Key idea · Design · Evaluation · Summary` with active section bolded in `#EF7C00`), and bottom-right slide number.
+2. **Fine-Grained Native Cell/Bit Schematics (5-Color Soft Pastel Palette) Over Bullet Lists:**
+   - Never explain a hardware/system mechanism with a wall of text bullets. Build native PowerPoint cell arrays (memory words, CAM entries, `Consolas` bit boxes `[1][1][0][1]`, 4-stage pipeline columns) using the **5-Color Soft Pastel Palette**:
+     - Soft Blue (`#DCE6F2` / `#2E75B6`): Stage 1 / CAM Cell / Group 0
+     - Soft Green (`#E2F0D9` / `#2E7D32`): Stage 2 / Match Hit `✓` / INT Path
+     - Soft Orange (`#FCE4CC` / `#EF7C00`): Search Key / Stage 3 / Active Bus
+     - Soft Red (`#FDECEC` / `#C00000`): Mismatch `✗` / Sign Bit / Bottleneck Waste
+     - Soft Purple (`#ECE7F6` / `#6A40A0`): Stage 4 / FP Path / Group 2
+3. **Multi-Slide Progressive Builds & Hardware-State Toggling:**
+   - **4-Stage Worked Example Builds:** Top banner states the concrete numerical example (`P = A × B + C ⇒ expected P = −4.0 | A = INT4 = −3, B = BF16 = 1.5, C = +0.5`); below it, 4 pastel stage columns (`STAGE 1..4`) are populated step by step across consecutive build slides.
+   - **Runtime State-Toggle Slide Pairs (`Low-Degree vs. High-Degree`):** Keep the hardware diagram at identical coordinates across two consecutive slides (`"Same hardware as the previous slide; only the routing table changes"`) and only flip the routing table entries (`B0→G0..B3→G3` vs. `B0→G0..B3→G0`) and output match wires.
+4. **Evaluation Table + Red Callout Outline + Right Regime Attribution:**
+   - Place the benchmark table on the left (`L=0.60", W=7.90"`), draw a **2.5pt Red Outline Box (`#C00000`, no fill)** around the key Geomean/Ours cells, place regime-by-regime commentary on the right (`Single channel: ...`, `Four channels: ...`), and put the headline Geomean speedup in the bottom Navy Takeaway Banner.
+5. **Multi-Paper Panorama & Bridge Slides (For QE / TP / Defense / Seminar):**
+   - Connect multiple papers via a 3-column **Dissertation Panorama Slide** (showing how Work 1's solution shifts the bottleneck to Work 2, and Work 2 to Work 3) and insert a **Bridge Question Slide** (`"A Timely Question: Can ... unlock new efficiency for LLMs?"`) at each transition.
 
 **Bundled Raw Templates & Visual Assets (in `${CLAUDE_SKILL_DIR}/`):**
-- `assets/slide_layouts_reference.png` & `.svg` — 16:9 visual reference sheet showing the 6 flagship Assertion-Evidence slide layouts.
+- `assets/slide_layouts_reference.png` & `.svg` — 16:9 visual reference sheet showing the 6 flagship native schematic slide layouts.
 - `slide_primitives.py` & `generate_slide_cheatsheet.py` — Reusable `python-pptx` slide builder and `matplotlib` visual layout generator.
-- `templates/weekly_sync_template.pptx` — Native 16:9 PowerPoint starter deck for Weekly Advisor Sync (`BLUF` Scorecard, Diagnostic Plot, Root-Cause Troubleshooting Matrix, Decision Matrix, Next Week Plan).
-- `templates/conference_talk_template.pptx` — Native 16:9 PowerPoint starter deck for 20-min Conference Paper Talk (Title+Tagline, 4-Strip Executive Summary, Prior-Art `✓/✗` Survey, Progressive Spotlight Architecture, 1-Toy-Input Walkthrough, Callout-Welded Results, 3-Bullet Conclusion).
-- `templates/thesis_defense_template.pptx` — Native 16:9 PowerPoint starter deck for QE/TP/PhD Defense (**Museum Panorama 3-Layer Map**, Examiner Feedback Response Table, and 4-Move Q&A Backup Slide).
-- `templates/beamer_assertion_evidence.tex` — Ready-to-compile 16:9 LaTeX Beamer template with `\ExecStrip` and Spotlight macros.
+- `templates/weekly_sync_template.pptx` — Native 16:9 PowerPoint starter deck for Weekly Advisor Sync (`BLUF` Scorecard, Root-Cause Troubleshooting Matrix).
+- `templates/conference_talk_template.pptx` — Native 16:9 PowerPoint starter deck for 20-min Conference Paper Talk (Title+Two-Tone Bar, Cell-by-Cell `RAM vs. CAM`, 3-Column Efficiency Loss, Compressed Tuple Dataflow with Orange Idea Banner, 4-Stage Pipeline Worked Example, Low- vs. High-Degree Runtime Regrouping, Table + Red Highlight Callout Box, and Summary).
+- `templates/thesis_defense_template.pptx` — Native 16:9 PowerPoint starter deck for QE/TP/PhD Defense/Seminar (**3-Column Dissertation Panorama**, **Multi-Paper Bridge Question Slide**, and **FPGA Resource & Energy Backup Slide**).
+- `templates/beamer_assertion_evidence.tex` — Ready-to-compile 16:9 LaTeX Beamer template.
 - `templates/marp_academic_template.md` — Ready-to-render 16:9 Marp / Slidev Markdown slide template.
-   - ✅ `"BLUF: FP8 datapath synthesis passed at 450 MHz, but HBM bank conflict blocks 64-node scaling"`
-2. **Strict Visual-to-Text Budget (`< 50 words` per slide):**
-   - Maximum **3–4 lines of text** (~40–50 words) on any slide.
-   - 75%–85% of the slide body must be **visual evidence** (schematic, annotated chart, structured `✓/✗` or Troubleshooting table, or step-by-step toy walkthrough).
-   - Never paste raw source code or dense multi-line derivations.
-3. **Strict 3-Tier Slide Typography (Hard Floor: Nothing `< 14 pt`):**
-   - **Tier 1 (`24–28 pt Bold`):** Assertion Headline & Hero Numbers (`71×`).
-   - **Tier 2 (`18–22 pt Semi-Bold/Regular`):** Callout Headers, Axis Titles (`↑ Higher is better`), Key Takeaways.
-   - **Tier 3 (`14–16 pt Regular`):** Diagram internal labels, tick labels, bottom-left citation (`[Author et al., ISCA'26]`), and bottom-right slide number (`k / N`).
-4. **Progressive Spotlight Dimming & Toy Walkthroughs for Technical Slides:**
-   - Never talk over a static 15-block diagram for 5 minutes. Show the full overview (`Build 0`), then dim inactive modules to **25% opacity (`#CBD5E1`)** while spotlighting the active module (`100% opacity`) with a zoom-in schematic on the right.
-   - Trace **one concrete toy input** (e.g., a 4-element sub-byte vector or 5-node graph) comparing `❌ Baseline (Stalls/Waste)` vs. `✅ Ours (Pipelined/Zero-Waste)`.
-5. **Callout-Welded Result Plots & 4-Move Q&A Backup Slides:**
-   - Weld the takeaway badge directly onto the chart (`"71.0× faster (78% peak HBM BW)"`), state metric polarity (`↑ Higher is better` / `↓ Lower is better`), and pair overall speedup with a diagnostic "why" metric.
-   - End every deck with **Backup Parking-Lot Slides (`B1..Bk`)** structured around Prof. He's **4-Move Q&A Framework**: **Acknowledge $\rightarrow$ Anchor Evidence (Figure/Number) $\rightarrow$ Bound Claim Honestly $\rightarrow$ Concrete Next Step**.
 
 ---
 

@@ -45,27 +45,39 @@ Audience members in row 15 cannot read a 6-item legend and mentally divide bar h
 
 ## Part 2. Hard Visual, Typography, Color & Layout Specifications (硬性排版规范)
 
-### 2.1 Canvas & Spatial Grid (`16:9` Widescreen Standard)
-- **Aspect Ratio:** `16:9` (`1920 × 1080 px` or `13.333 × 7.5 inches` in PowerPoint/Keynote/Beamer/Typst).
-- **Safe Margins:** `0.5 in` (`60 px`) left/right, `0.4 in` (`45 px`) top/bottom.
-- **3-Zone Vertical Allocation:**
-  1. **Top Header Zone (Top `15%` of height):** Left-aligned **Assertion Headline** (1–2 lines) + Top-Right **Section Breadcrumb Bar** (`Problem | Bottleneck | Design | Eval | Conclusion`).
-  2. **Center Evidence Canvas (Middle `77%` of height):** Single visual, split `50/50` comparison, or `65% Visual + 35% Takeaway Callout Card`.
-  3. **Bottom Footer Bar (Bottom `8%` of height):** Bottom-Left **Source/Venue Citation** (`[Author et al., ISCA 2026]`) + Bottom-Right **Slide Number (`k / N`)**.
+### 2.1 Canvas & Authentic Master Chrome (`16:9` Widescreen Standard, `13.333" × 7.5"`)
+- **Aspect Ratio:** `16:9` (`13.333 × 7.5 inches` in PowerPoint / Keynote / Beamer / Marp).
+- **Authentic Header & Footer Chrome (Extracted from Real MICRO / ISCA / SIGMOD Decks):**
+  1. **Top-Left Vertical Navy Accent Bar + Title:**
+     - Vertical accent bar at `(L=0.50", T=0.35", W=0.09", H=0.62")`, filled with Deep Navy (`#003570` / `#003D7C`).
+     - Title (`24–28 pt Bold Arial`) at `(L=0.68", T=0.32")`, paired with either:
+       - A **1-line Subtitle / Task Premise (`17–18 pt`)** at `(L=0.68", T=1.04")` (e.g., *"Same task for both: is key = 7 stored in the list {0, 2, 3, 5, 7, 8}?"*), OR
+       - A **Full-Width Orange Key-Idea Banner (`#EF7C00`, White `18–20 pt Bold`)** at `(L=0.60", T=1.18", W=12.13", H=0.56")` (e.g., *"★ Idea: process the lists in compressed form — sorted neighbor IDs share high bits"*).
+  2. **Center Visual Schematic Canvas (`T = 1.60" .. 5.95"`):**
+     - Drawn using **40–70 fine-grained native PowerPoint cells/boxes** (memory words, CAM entries, `0.19" × 0.22"` bit cells in `Consolas`, 4-stage pipeline columns, routing tables) rather than walls of bullet text.
+  3. **Full-Width Bottom Navy Takeaway Banner (`#003D7C`, White `18–20 pt Bold`):**
+     - Placed consistently at `(L=0.60", T=6.16", W=12.13", H=0.58")` on every technical and evaluation slide to lock in the 1-sentence conclusion (e.g., *"A CAM compares all entries in parallel: O(N) accesses become O(1)"* or *"Geomean, 4 channels: 10.6× / 3.5× faster than Vitis Library / Prior SOTA"*).
+  4. **Bottom Divider Rule + Dot-Separated Progress Bar + Slide Number:**
+     - Thin horizontal divider at `(L=0.60", T=6.88", W=12.13", H=0.015", fill=#D9DFE6)`.
+     - Bottom-left progress bar at `(L=0.60", T=6.96", 15 pt)`: `Motivation   ·   Key idea   ·   Design   ·   Evaluation   ·   Summary` with the active section bolded in **Orange (`#EF7C00`)** and inactive sections in muted gray (`#7F7F7F`).
+     - Bottom-right slide number at `(L=11.80", T=6.96", 15 pt Bold)`.
 
-### 2.2 Strict 3-Tier Slide Typography (字号三级铁律：严禁小于 14pt)
+### 2.2 Strict 3-Tier Slide Typography
 | Tier | Element | Recommended Size (`16:9` Deck) | Weight & Style |
 | :--- | :--- | :--- | :--- |
-| **Tier 1 (`FS_HEADLINE`)** | Slide Assertion Headline & Hero Numbers (`71×`) | **`24 pt – 28 pt`** *(max 2 lines)* | **Bold**, Sans-serif (`Helvetica Neue` / `Arial` / `Inter` / `Calibri`) |
-| **Tier 2 (`FS_BODY`)** | Callout Box Headers, Axis Titles, Key Takeaways | **`18 pt – 22 pt`** | **Semi-Bold / Regular**, high contrast |
-| **Tier 3 (`FS_LABEL`)** | Diagram Internal Labels, Tick Labels, Footer Citations, Page `k/N` | **`14 pt – 16 pt`** *(Hard floor: **never `< 14 pt`**)* | Regular (`#475569` for footers, `#0F172A` for diagram labels) |
+| **Tier 1 (`FS_HEADLINE`)** | Slide Title (`24–28 pt`), Cover Title (`32–36 pt`) | **`24 pt – 28 pt`** | **Bold**, Sans-serif (`Arial` / `Raleway` / `Calibri`) |
+| **Tier 2 (`FS_BANNER`)** | Orange Idea Banner, Bottom Navy Takeaway Bar, Stage Headers | **`16 pt – 20 pt`** | **Bold / Semi-Bold** |
+| **Tier 3 (`FS_CELL`)** | Native Schematic Cells, Bit Boxes (`Consolas`), Table Cells, Progress Bar | **`13 pt – 15 pt`** | Regular / Bold (`Consolas` for bit-level fields) |
 
-### 2.3 Semantic Color Palette (高对比语义配色)
-- **Background:** Pure White (`#FFFFFF`) or Ultra-Light Warm Grey (`#FAFAFA`). Avoid dark backgrounds for technical diagrams unless every figure is custom-drawn for dark mode.
-- **Primary Text & Borders:** Deep Slate (`#0F172A` / `#1E293B`).
-- **Hero Accent (`Ours` / Active Mechanism):** Deep Navy/Cobalt (`#1D4ED8`) or Teal (`#0F766E`), with soft fill (`#DBEAFE` / `#CCFBF1`).
-- **Bottleneck / Baseline Flaw / Stall Alert:** Crimson Red (`#DC2626`) or Amber (`#D97706`), with soft fill (`#FEE2E2` / `#FEF3C7`).
-- **Baselines / Inactive Dimmed Context:** Muted Slate (`#64748B` stroke, `#E2E8F0` or `#F1F5F9` fill at `25%–40%` opacity).
+### 2.3 The 5-Color Soft Pastel Semantic Palette for Native Schematics
+Never use harsh saturated primaries for multi-stage diagrams. Use this exact **5-Color Soft Pastel Palette** paired with dark semantic borders:
+- **Brand Anchors:** NUS Navy (`#003D7C`), Deep Navy (`#003570`), Key-Idea Orange (`#EF7C00`), Warm Orange (`#E87A29`).
+- **Pastel 1 — Soft Blue (`fill=#DCE6F2` / `#E6EFF8`, `border=#2E75B6` / `#003570`):** Stage 1 (Bit Mapping) / CAM Storage Cell / Logical Group 0.
+- **Pastel 2 — Soft Green (`fill=#E2F0D9` / `#E3F1E7`, `border=#2E7D32`):** Stage 2 (Shared Multiply) / Match Hit (`= 7 ✓`) / INT Datapath.
+- **Pastel 3 — Soft Orange/Peach (`fill=#FCE4CC` / `#FDECE0`, `border=#EF7C00` / `#E87A29`):** Search Key (`key = 7`) / Stage 3 (Post-Compute) / Active Hardware Wire.
+- **Pastel 4 — Soft Red/Pink (`fill=#FDECEC` / `#FDE8E8`, `border=#C00000` / `#C62828`):** Mismatch (`≠ 7 ✗`) / Sign Bit (`1`) / Table Highlight Callout Box (`2.5pt` outline) / Bottleneck Waste.
+- **Pastel 5 — Soft Purple (`fill=#ECE7F6` / `#F3D6E8`, `border=#6A40A0` / `#C0504D`):** Stage 4 (Decoupled Adder) / FP Datapath / Logical Group 2.
+- **Neutral Hardware Block (`fill=#F2F2F2`, `border=#A6A6A6`):** Off-chip DDR / Unhighlighted Memory / Baseline Container.
 
 ---
 
