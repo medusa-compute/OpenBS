@@ -49,7 +49,7 @@ For each reviewer, extract and categorize every concern into:
 Strategy: Provide **evidence** (references to other top publications) or **proof** (mathematical proof or experimental evidence). Be polite but firm. Use specific page/line numbers to show where the misunderstanding occurred.
 
 ### Category B: Missing experiments or results
-Strategy: **Provide the results IN the rebuttal itself** -- do NOT merely promise to add them in revision. The implicit message: "I can address your concern in one day, so it is not a major issue."
+Map each concern to a [claim and evidence row](../../references/claim-evidence.md) and the submitted version. Check the venue's rules on new evidence. If permitted, give the actual comparison, conditions and result, separating post-submission runs from original evidence. For missing controls, use `/openbs-experiment plan` to assess feasibility. If evidence is unavailable, narrow the claim and name the limitation. Carry commitments into `/openbs-camera-ready`.
 
 ### Category C: Scope or relevance questions
 Strategy: Acknowledge the broader context, explain why your scope is appropriate, and frame expansions as "interesting future work."

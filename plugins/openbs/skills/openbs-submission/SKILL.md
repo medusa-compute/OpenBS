@@ -16,6 +16,8 @@ If $ARGUMENTS contains a file path, read the paper and check against all guideli
 
 ---
 
+Use the current call, track, review model and submission-system instructions to distinguish hard requirements from group preferences. Mark missing policy checks explicitly. Treat communication and upload items below as a checklist for the team unless separately asked to act.
+
 ## DOUBLE-BLIND REVIEW COMPLIANCE
 
 - [ ] Remove all author names, affiliations, and emails from the paper
@@ -79,16 +81,21 @@ Use **reverse planning** from the submission deadline.
 - [ ] Share with ALL co-authors for feedback
 - [ ] Start preparing COI declarations and author details
 
-**1 week before deadline:**
+**1 week before deadline:** Reserve several days for a full-draft review cycle. The ZLab guide suggests at least five days. Adapt the schedule to the actual deadline.
 - [ ] Integrate co-author feedback
 - [ ] Prepare supplementary materials (code, datasets, appendix)
 - [ ] Test upload on the submission system (don't wait until deadline day)
 
 **Few days before deadline:**
 - [ ] Polish manuscript (grammar, formatting, figures)
-- [ ] Run `/openbs-review` for a pre-submission check
+- [ ] Record the author's own read first. Use `/openbs-check` for a source, page and citation audit. Track unchecked items separately.
+- [ ] Use `/openbs-review` for contribution and evidence. For writing calibration use `/openbs-review rate` in a clean context. Use `/openbs-review peer` to test how another reader interprets the result. A score never substitutes for a resolved evidence issue.
 - [ ] Verify page limits and formatting requirements
 - [ ] Finalize abstract, title, and keywords
+
+**Before the final upload**
+- [ ] Compare the registration fields with the latest PDF. Expand method macros and remove unsupported TeX from the portal abstract. Check changes to the title, numbers, author list, keywords and supplementary filenames.
+- [ ] Recheck last-minute captions, appendix pages, links, annotations and hidden identifying information in the actual upload package. Leave a buffer for the server preview and corrections.
 
 **At submission:**
 - [ ] Download the system's version of your paper and verify it looks correct
@@ -149,7 +156,7 @@ If reviewing a paper for submission readiness, output:
 [Prompt to verify COI declarations are complete and accurate]
 
 **Missing Elements:**
-[Supplementary materials, author details, etc.]
+[Supplementary materials, author details, differences between form and PDF, unresolved audit IDs, owners and version-specific approvals]
 
 **Checklist Status:**
 [Mark each item as PASS/FAIL/CANNOT CHECK]

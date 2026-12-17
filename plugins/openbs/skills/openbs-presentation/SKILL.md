@@ -1,6 +1,6 @@
 ---
 name: openbs-presentation
-description: Prepare and review academic and research slides across 6 canonical categories — (1) Weekly 1-on-1 / Group Sync (`weekly`), (2) Idea / Project Pitch (`pitch`), (3) Conference Paper Talk (`talk`), (4) Milestone Exam QE/TP (`milestone`), (5) PhD Thesis Defense (`defense`), and (6) Invited Seminar / Faculty Job Talk (`seminar`) — plus academic `poster` design. Enforces Assertion-Evidence headlines, strict 3-tier slide typography (>=14pt), progressive spotlight dimming, 1-toy-input walkthroughs, callout-welded result charts, and 12 copy-pasteable slide wireframe templates.
+description: Prepare and review academic and research slides across 6 canonical categories — (1) Weekly 1-on-1 / Group Sync (`weekly`), (2) Idea / Project Pitch (`pitch`), (3) Conference Paper Talk (`talk`), (4) Milestone Exam QE/TP (`milestone`), (5) PhD Thesis Defense (`defense`), and (6) Invited Seminar / Faculty Job Talk (`seminar`) — plus academic `poster` design. Enforces Assertion-Evidence headlines, strict 3-tier slide typography (at least 14 pt), progressive spotlight dimming, 1-toy-input walkthroughs, callout-welded result charts, and 12 copy-pasteable slide wireframe templates.
 disable-model-invocation: true
 argument-hint: "[type: weekly|pitch|talk|milestone|defense|seminar|poster] [topic or file-path]"
 allowed-tools: Read, Grep, Glob, Bash
@@ -31,6 +31,8 @@ Parse `$ARGUMENTS` (or ask the user if ambiguous) to select the exact slide cate
 | **`poster`** | **学术会议 Poster**<br>*(Conference Poster)* | 3–5 min pitch | Title Banner $\rightarrow$ Visual Motivation $\rightarrow$ Core Architecture & Toy Example $\rightarrow$ Headline Charts $\rightarrow$ 3 Takeaways + QR Code to Paper/Repo. |
 
 ---
+
+For a weekly meeting, reuse the [evidence row](../../references/claim-evidence.md) or `/openbs-experiment warmup` note. Show the predicted and observed result, a failure or blocker and the smallest next test. Leave unmeasured fields explicit. For a short release recording, use the verified `/openbs-release` artifact version and preserve the main exception when compressing the talk.
 
 ## STEP 2: Enforce the 5 Authentic Visual & Structural Rules on Every Slide
 

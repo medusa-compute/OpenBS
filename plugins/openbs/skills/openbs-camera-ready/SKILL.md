@@ -19,7 +19,7 @@ If $ARGUMENTS contains a file path, read the paper and check against all guideli
 ## THE 6-STEP PROCESS
 
 ### Step 1: Revise Paper According to Reviews
-- Address ALL reviewer comments, even minor ones
+- Trace reviewer concerns and rebuttal commitments to actual changes, evidence and locations. Keep an explicit reason for any deferred change. Recheck altered figures and citations with `/openbs-check`.
 - Add funding acknowledgements (ask Prof. He / your supervisor to fill these in)
 - This is the LAST chance to improve -- take it seriously
 - **Highlight all changes** using colored text with LaTeX commands:
@@ -68,8 +68,7 @@ If $ARGUMENTS contains a file path, read the paper and check against all guideli
 - [ ] Check whether page numbers should be removed or added
 - [ ] Add back author identities if the paper was previously anonymous (double-blind)
 - [ ] Format large numbers with commas: 1000000 -> 1,000,000
-- [ ] Appendices: usually NOT allowed in camera-ready
-  - Put full version on arXiv and add: "The complete version is available at [arXiv link]"
+- [ ] Check the venue's rules for appendices and supplements. Validate any separate full version and cross-links with `/openbs-release preprint`.
 
 ---
 
@@ -146,6 +145,10 @@ These are NOT minor issues -- they are research integrity violations:
 6. **Do not upset reviewers** in your revisions -- you may meet them at conferences or they could be future employers/collaborators.
 
 ---
+
+## Public artifacts
+
+Reconcile the final PDF with submission metadata, repository citation and intended preprint. Check whether the latest edits changed any number or limit in the [evidence record](../../references/claim-evidence.md). Carry verified versions and open issues into `/openbs-release` for a reproducible package and dissemination drafts.
 
 ## OUTPUT FORMAT
 

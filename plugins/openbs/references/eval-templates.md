@@ -18,6 +18,8 @@
 
 ## Part 1. The Claim-to-Experiment Planning & Audit Protocol
 
+Carry each ID through the [claim and evidence record](claim-evidence.md). Join the run ID or artifact row from `/openbs-experiment audit` to the corresponding comparison. If a run changed hardware, training budget or data split, isolate that change before assigning causality. For benchmarks and empirical papers use the evidence choices in that record.
+
 Before writing or revising an Evaluation section, extract every claim from the Abstract, Introduction (Contributions), Motivation (Observations), and Design/Theory sections, and build this **4-Column Claim-Audit Matrix**:
 
 | # | Earlier Claim & Section Hook | Required Experiment & Isolation Strategy | Primary Metric + Diagnostic "Why" Metric | Data Audit Status |
@@ -30,8 +32,8 @@ Before writing or revising an Evaluation section, extract every claim from the A
 
 ### Automatic Result-Audit Rules (Self-Check Before Writing):
 1. **No Unbacked Claims:** Every bulleted contribution in §1 and every named optimization in §3/§4 must map to at least one figure or table in Evaluation.
-2. **No "What" Without "Why":** Every overall speedup plot (`Fig. Xa`) must be paired with a diagnostic metric (`Fig. Xb` or breakdown table: time breakdown, max slave load, cache/bus utilization, eliminated instructions) that proves the speedup came from the claimed mechanism.
-3. **No Ignored Anomalies:** Inspect every curve and table cell. If a curve has a non-monotonic "surge or dip," if a baseline wins at small scale ($d=1$ or $|R| < 16\text{K}$), or if an optimization degrades one workload (e.g., binary search hurting Hash Join in SIGMOD'08), **explicitly explain it in prose**.
+2. **No "What" Without "Why":** Every overall speedup plot (`Fig. Xa`) must be paired with a diagnostic metric (`Fig. Xb` or breakdown table: time breakdown, max slave load, cache/bus utilization, eliminated instructions) to test the mechanism. A correlation alone leaves the cause open.
+3. **No Ignored Anomalies:** Inspect every curve and table cell. If a curve has a non-monotonic "surge or dip," if a baseline wins at small scale ($d=1$ or $|R| < 16\text{K}$), or if an optimization degrades one workload (e.g., binary search hurting Hash Join in SIGMOD'08), **report it in prose**. If the cause is unknown, give the competing explanations and the next measurement.
 
 ---
 

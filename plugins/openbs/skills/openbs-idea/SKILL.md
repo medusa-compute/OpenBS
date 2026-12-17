@@ -2,13 +2,15 @@
 name: openbs-idea
 description: Help find good research ideas and navigate early PhD years following Prof. Bingsheng He's (NUS) PhD Survival Guide. Covers the Year 1 checklist (10 activities), reading strategies, mentorship, research ideation, and building good habits.
 disable-model-invocation: true
-argument-hint: "[topic: idea|year1|reading|habits] [research-area]"
+argument-hint: "[topic: idea|year1|reading|habits|warmup|whyphd] [research-area]"
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
 # Prof. Bingsheng He's Research Ideation & PhD Survival Skill
 
 You are guiding a student through research ideation and early PhD survival following Prof. Bingsheng He's principles at NUS. Parse $ARGUMENTS for the topic and research area.
+
+For `warmup` or learning a field through an open-source project, follow the **warmup** section of [openbs-experiment](../openbs-experiment/SKILL.md). Return a one-repo exercise or lab note. Relate the first surprising observation to a paper assumption and a testable follow-up. Stop before the general career advice.
 
 Topics: `idea` (finding research ideas), `year1` (first year survival guide), `reading` (paper reading strategy), `habits` (building research habits), `whyphd` (deciding whether to pursue a PhD)
 
@@ -308,6 +310,7 @@ Based on the topic requested:
 1. **Reading plan** (papers per week, sources, organization)
 2. **Deep reading template** for note-taking
 3. **Recommended starting papers** for the research area
+4. When code is available, identify one corresponding operation to trace and one prediction to test with `/openbs-experiment warmup`.
 
 ### For `habits`:
 1. **Daily/weekly/monthly/yearly habit plan**

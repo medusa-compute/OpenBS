@@ -4,19 +4,19 @@
     "name": "Medusa Compute"
   },
   "metadata": {
-    "description": "Best Skills from Prof. Bingsheng He's daily research experience"
+    "description": "Research workflows grounded in Prof. Bingsheng He’s systems research and ZLab’s ML research guides"
   },
   "plugins": [
     {
       "name": "openbs",
       "source": "./plugins/openbs",
-      "description": "Prof. Bingsheng He's research skills: paper writing, reviewing, rebuttals, presentations, conferences, collaboration, thesis writing, job search, and more.",
-      "version": "1.0.0",
+      "description": "Research skills for systems, databases and ML, from idea validation and reproducible experiments to figures, writing, review, submission and public release.",
+      "version": "1.2.0",
       "author": {
         "name": "Medusa Compute"
       },
       "license": "MIT",
-      "keywords": ["academic", "research", "paper-writing", "phd", "conference", "rebuttal", "thesis"],
+      "keywords": ["academic", "research", "paper-writing", "figures", "experiments", "peer-review", "reproducibility", "phd", "conference", "rebuttal", "thesis"],
       "category": "academic-research"
     }
   ]

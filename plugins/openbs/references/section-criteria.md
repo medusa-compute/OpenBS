@@ -17,6 +17,18 @@
 
 ---
 
+## Reader pass across sections · OpenBS and [ZLab writing practice](https://github.com/zlab-princeton-internal/writing-guide)
+
+Use this pass when planning, revising or checking a paper. The numbered taxonomy below retains its own provenance. Venue instructions and the actual paper type take precedence over house style.
+
+1. **Read as an outsider.** Cover the body and reconstruct the question, change, main result and exception from title, abstract and visuals. Compare with the [evidence row](claim-evidence.md). Remove invented terminology that forces another round of decoding. Explain “widely believed” with a directly relevant source or replace it with the observation.
+2. **Spend space on what is new.** A method needs a traceable procedure, an empirical paper needs controls and alternatives, a benchmark needs construction, contamination checks, examples and scoring. Keep implementation versions and tuning out of the opening unless they define the problem. Present supporting studies after the decisive evidence.
+3. **Reverse-outline.** Give each paragraph a one-sentence job. Split competing points, merge related fragments and promote the finding into a short descriptive heading. Check for a section with one redundant subsection. Keep related work near the end unless it supplies indispensable context. Close by explaining what a reader should do differently and where the advice fails.
+4. **Edit with restraint.** Prefer measured verbs to self-praise. Keep tense, model names, abbreviations, notation and capitalization consistent. Match decimal precision to uncertainty. Distinguish absolute points from relative gains. Use one macro for frequently renamed methods when helpful. Check the surrounding sentence after deleting a citation. With natbib, use `\citet` when the authors supply the subject and `\citep` for parenthetical support. Check spacing, identities and published versions. Do not pad the bibliography or strip fields required by the style.
+5. **Read the finished pages.** Recheck the latest caption, footnote, table and every appendix paragraph. Repair stranded lines, overpacked columns and orphan floats in the rendered layout. Give each appendix section explanatory text and a pointer from the body. Consider linked navigation when the appendix exceeds five pages. Use [visual evidence](visual-evidence.md) for print-size and placement decisions.
+
+*Illustrative revision.* “Our novel method greatly improves generalization” → “On the held-out site, accuracy increased from 80.4% to 81.2% in one run.” Check those numbers against the draft before using any such sentence. A claim about other sites would need evidence from those sites.
+
 ## Title `[XtraGPT]`
 1. **Consistency / alignment with content** — does the title match what the paper actually delivers (no over-promise)?
 2. **Conciseness and clarity** — is the main point captured in the fewest precise words? (He: "capture the main point in the title.")
@@ -25,7 +37,7 @@
 ## Abstract `[XtraGPT]`
 3. **Motivation and purpose** — is it clear *why the problem matters* in the first two sentences?
 4. **Explanation of existing solutions and the research gap** — is the gap stated with one contrastive pivot (`but`/`however`)?
-5. **Clarity and adequacy of the proposed solution** — is the approach stated in one sentence, with the novelty stake ("first to…") and the named baseline?
+5. **Clarity and adequacy of the proposed solution** — is the approach stated in one sentence, with a specific difference from the named baseline and a priority claim only when verified?
 6. **Clarity and impact of the conclusion** — does it close on a single quantified headline result?
    - *Probe (the 5-move test, see exemplars):* artifact → context → gap (`but`) → approach+novelty+baseline → one number. Are all five present, one per clause?
 
@@ -34,7 +46,7 @@
 8. **Clarity and specificity of the problem definition** — is the exact problem stated, not just the area?
 9. **Integration of state-of-the-art in problem framing** — is prior work woven into *why the problem is still open*, not deferred wholesale?
 10. **Review of existing approaches** — are the limitations of SOTA itemized *in this paper's context*?
-11. **Clarity and visibility of contributions** — is there a bulleted, *refutable* contribution list with one-to-one mapping to the challenges, each forward-referenced to a section?
+11. **Clarity and visibility of contributions** — can the reader identify the refutable contributions, their challenges and where each is tested, in prose or a list?
 12. **Audience alignment** — will a non-specialist in the target venue follow the intro?
    - *Probe:* Widom's 5 questions — What is the problem? Why interesting? Why hard? Why unsolved? What's your approach+result? Does the contribution land by page 3?
 

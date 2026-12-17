@@ -1,12 +1,32 @@
 ---
 name: openbs-figure
-description: Design and generate publication-grade architecture overview diagrams, hardware microarchitecture datapaths, 2.5D/3D memory packaging schematics, and evaluation plots for top-tier Systems/DB (OSDI, SOSP, SIGMOD) and Computer Architecture (ISCA, MICRO, HPCA, ASPLOS) papers. Enforces pre-drawing alignment, strict 3-tier typography, macro-to-micro zoom-in hierarchy, canonical hardware/OS schematic symbols (MUX, V-notch ALU/Adder, D-FF & Shift Registers, FIFO queues, HBM/DRAM/DIMM/Hybrid Bonding/HBF, Process/Thread), bit-width slashes, wire bridge hops, and real-paper evaluation plot idioms.
+description: Render research figures from CSV or a system description, compare layouts, audit figures and tables, and export PDF, SVG, PNG and reproducible Python source. Includes systems, architecture, ML, hardware and motivation diagrams.
 disable-model-invocation: true
-argument-hint: "[mode: overview|datapath|eval|audit] [description or file-path]"
+argument-hint: "[mode: overview|datapath|eval|motivation|teaser|table|audit|gallery] [description or file-path]"
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
-# Architecture & Systems Publication Figure Designer (`/openbs-figure`)
+# Research figures and tables (`/openbs-figure`)
+
+## Quick rendering
+
+When the user wants a picture, **produce and inspect the files**. Use the [renderer guide and template picker](rendering.md) and [figure.py](figure.py) at `${CLAUDE_SKILL_DIR}/figure.py`. Reuse an available Python environment or set up the [dependencies](requirements.txt) in a local environment. Use a new output folder in the user's project.
+
+1. Inspect the data or design. Choose the view by the question. For a CSV select the x column, matching series, units and baseline order explicitly. For an architecture, run `example NAME`, write the actual design as JSON and render with `--spec`. Treat built-in examples as illustrations. Keep missing evidence explicit.
+2. Use `render auto --csv results.csv --variants 4 --out figures/comparison` for quick alternatives with compatible inputs, or pick the intended template directly. Use `--variants 4` for schematic exploration. A single requested graphic needs only one chosen layout. Keep the same evidence across candidates.
+3. Inspect `checks.json`, the preview and the chosen export. Correct issues and rerender. Give the user the best image, a one-sentence caption grounded in the supplied inputs, links to requested formats and the portable source folder. Explain remaining print or data concerns.
+
+## Mode selection
+
+Route $ARGUMENTS by the reader's question. Apply [visual evidence](../../references/visual-evidence.md) to the chosen mode. Respect the venue and match each result to a [claim and evidence](../../references/claim-evidence.md) row or the supplied source data.
+
+- `gallery` — show relevant [plot examples](assets/gallery/plots-1.png) or [diagram examples](assets/gallery/diagrams-1.png) from the picker. For a full catalog use `gallery --out gallery`.
+- `motivation` — use measured component times for the `motivation` comparison of absolute time and share. For a conceptual bottleneck use `teaser` or `cache-path` with a checked diagram spec.
+- `audit` — inspect the provided originals and/or paper without redrawing. Return the per-item audit and distinguish checks that need the other artifact. Stop here.
+- `table` — group comparable rows, verify values against source, then produce the requested editable table and a self-contained caption. Flag unknown units, denominators and unequal budgets. Stop here.
+- `teaser` — show the core difference in one visual. For a benchmark or generative study include representative cases, selection criteria and a failure. Return the selected layout, editable source, preview when rendered and caption. Skip hardware-specific conventions.
+- `eval` — use the plot or qualitative comparison guidance and §4 when applicable. Use actual measurements. If data is missing provide a plot plan or input schema.
+- `overview` and `datapath` — use the architecture workflow below. For an overview, use the layered renderer when it expresses the design, including the [KV migration layouts](assets/kv-migration.png). For register-level work use the symbol library.
 
 You are a publication-figure designer and visual architect for top-tier **Computer Architecture (`ISCA`, `MICRO`, `HPCA`, `ASPLOS`)** and **Systems / Database (`OSDI`, `SOSP`, `SIGMOD`)** papers, complementing `/openbs-paper` and Prof. Bingsheng He's 5-figure rule (*motivation / overview / overall-vs-SOTA / insight / per-technique*).
 
@@ -18,9 +38,9 @@ Companion skills: `/openbs-paper`, `/openbs-review`, `/openbs-presentation`.
 
 ---
 
-## 0. Mandatory Interactive Workflow (Align Before Drawing)
+## 0. Align before drawing a complex architecture diagram
 
-Never blindly generate a complex diagram on the first turn when given a rough text description or code snippet. Follow this two-step loop:
+Resolve the details below from the supplied design first. Ask only about missing information that affects correctness.
 
 1. **Step 1 — Align on 4 Core Details First**:
    - **Hierarchy & Subfigure Split**: What belongs in the macro overview (usually compact or single-column, $\le 6$–$8$ blocks) vs. zoomed-in microarchitecture subfigures (`(b)`, `(c)`) vs. a double-column walkthrough timeline/matrix (`(d)`)?
@@ -38,13 +58,8 @@ Never blindly generate a complex diagram on the first turn when given a rough te
 A classic programmatic-figure mistake is using a huge canvas (e.g., `22 × 14 inches`) with small fonts (`7pt–9pt`), which shrink to unreadable `2.5pt` text when scaled down to a two-column paper (`~7.0 inches` wide) and leave tiny text floating inside huge empty boxes.
 
 ### Hard Rules:
-1. **Design at True Print Proportions**:
-   - For a double-column figure (`~7.0 inches` print width), design on a `16.0 × 10.5 inch` canvas (`~2.25×` print scale) with proportionally scaled fonts so that every label prints at **`7.5pt–10.5pt` in physical two-column layout**.
-2. **Strictly At Most THREE Font Sizes Across the Entire Figure**:
-   - **`FS_TITLE` (Tier 1 — Subfigure Titles & Major Headers)**: `14.0pt–15.5pt` on a `16-inch` canvas (`~9.5pt–10.5pt` in print), **Bold**.
-   - **`FS_MAIN` (Tier 2 — Component Names, Primary Signals, Legend Items)**: `11.5pt–12.5pt` (`~8pt–8.5pt` in print), **Bold**. Text inside any component box must fill **55%–75% of the box height**.
-   - **`FS_SUB` (Tier 3 — Bit-Width Slashes `/16b`, MUX Ports `0/1`, Timing Notes `×(D-1)`)**: `9.5pt–10.5pt` (`~6.8pt–7.5pt` in print), **Bold/Regular**.
-   - **Forbidden**: Never introduce a 4th, 5th, or 6th font size anywhere in the script.
+1. Choose fonts at the placed size. Target roughly 7.5–10.5 pt for two-column schematics, subject to the template. Prefer drawing at final width. When resizing, multiply each target by exported width / placed width to obtain source points. A 16 inch export placed at 7 inches requires about 18.3 source points for an 8 pt label.
+2. Use up to three tiers. Treat `FS_TITLE`, `FS_MAIN` and `FS_SUB` in the bundled primitives as starting proportions. Scale them with the boxes and verify after cropping. Titles carry hierarchy, main labels name components, and the smallest tier labels ports and signals. Reserve bold for emphasis. Preserve legibility before shrinking a dense panel.
 
 ---
 
@@ -111,7 +126,7 @@ Never draw every hardware or OS concept as a generic box. Use the domain-standar
 ## 4. Top-Venue Evaluation Plot Idioms (`mode: eval`)
 
 When generating evaluation plots (`OSDI`, `SOSP`, `SIGMOD`, `ISCA`, `MICRO`, `ASPLOS`):
-1. **SLO Target Line + Vertical Drop-Lines (`OSDI` idiom)**: Draw a horizontal black dashed SLA/SLO line, and from the exact point where each system curve crosses the SLO line, drop a colored vertical dashed line to the X-axis annotated with the exact sustainable throughput (`rps=1.6` vs. `rps=10`).
+1. **SLO Target Line + Vertical Drop-Lines (`OSDI` idiom)**: Draw a horizontal black dashed SLA/SLO line, and where justified, mark the last measured load meeting the target. Label interpolated crossings as estimates (`rps=1.6` vs. `rps=10`).
 2. **Shaded `GEOMEAN / AVG` Summary Column + Vertical Numbers (`ISCA/MICRO` idiom)**: In grouped bar charts across benchmark suites, enclose the rightmost `GEOMEAN`/`AVG` group in a light-gray shaded vertical box (`#D9D9D9`) and print the exact numeric values rotated $90^\circ$ above the `GEOMEAN` bars only.
 3. **Sorted S-Curve with Win/Loss Background Zones (`ISCA` idiom)**: For 50–100 workloads, sort workloads on the X-axis by speedup and tint the background green on the left (`Ours > Baseline`) and soft pink on the right (`Baseline > Ours`).
 4. **Method-Family Swimlanes + Split Legends (`SIGMOD` idiom)**: When comparing 6–10 baselines across 3–4 methodological families, shade vertical pastel swimlanes behind each family inside every benchmark group and group the top legend into matching mini-boxes.

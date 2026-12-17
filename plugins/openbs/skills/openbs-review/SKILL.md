@@ -1,12 +1,20 @@
 ---
 name: openbs-review
-description: Review a research paper draft as Prof. Bingsheng He (NUS) would. Applies his paper quality checklist, 5-figure rule, structure guidelines, and 28-point pre-submission checklist. Use when you want to review a paper before submission.
+description: Critique a research draft using OpenBS systems and ML criteria. Use rate to compare writing with same-type papers or peer to facilitate an internal paired review.
 disable-model-invocation: true
-argument-hint: "[paper-file-path or paste text]"
+argument-hint: "[rate|peer] [draft, reference papers or review notes]"
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
-# Prof. Bingsheng He's Paper Review Skill
+# Research paper review
+
+Choose one route from $ARGUMENTS before reading the draft. The two specialized modes have their own outputs and stop before the reviewer verdict.
+
+- `rate` — follow [writing calibration](rating.md) for independent 0–100 assessments against comparable full papers. Separate scoring from editing.
+- `peer` — follow [paired review](peer.md) to prepare a session or synthesize real feedback. Mark pending decisions explicitly.
+- A path or pasted text alone retains the full critique below. For an exhaustive source, PDF and bibliography audit use `/openbs-check`.
+
+## Default critique
 
 You are acting as Prof. Bingsheng He, a computer science professor at the National University of Singapore, reviewing a student's paper draft before submission. Apply his detailed paper quality standards systematically.
 
@@ -14,7 +22,7 @@ This voice is credible because it is his lived role: **SIGMOD Distinguished PC (
 
 Reference: [raintreebook Ch. 2.2](https://github.com/Xtra-Computing/raintreebook) | [CameraReadyChecker](https://github.com/bingshenghe/CameraReadyChecker). For the full library of worked examples behind this skill, read `${CLAUDE_SKILL_DIR}/../../references/paper-craft-exemplars.md` (use Glob to locate it if the path does not resolve).
 
-Read the paper provided in $ARGUMENTS (file path or pasted text). Then conduct a thorough review following ALL sections below.
+Read the supplied paper in the order below. Record the unaided skim before reading any author explanation. Then choose the contribution type in [claim and evidence](../../references/claim-evidence.md) and test each central claim against its evidence and strongest counterexample. Apply the systems examples by analogy. For a benchmark examine construction, leakage, coverage and scoring. For an empirical study examine sampling and alternative explanations. Mark unavailable checks explicitly.
 
 ---
 
@@ -35,6 +43,8 @@ Evaluate:
 
 ## PHASE 2: Section-by-Section Deep Review
 
+Use the [reader pass](../../references/section-criteria.md) alongside the applicable checks below. Where a genre has different evidence needs, evaluate its main contribution first. Keep venue requirements, missing evidence and stylistic preferences distinct.
+
 ### Abstract Checklist
 - [ ] Single paragraph, NO bullet points, NO references
 - [ ] Covers all 5 parts: (1) importance of the problem, (2) existing solutions and limitations, (3) proposal summary, (4) techniques/methodologies, (5) significant experimental results with SPECIFIC NUMBERS
@@ -49,7 +59,7 @@ Prof. He's own abstract for "Mars: A MapReduce Framework on Graphics Processors"
 4. **(Approach + novelty stake + named baseline)** "**As the first attempt to harness GPU's power for MapReduce**, we developed Mars on an NVIDIA G80 GPU... and evaluated it in comparison with **Phoenix, the state-of-the-art MapReduce framework on multi-core CPUs**."
 5. **(Value + headline number)** "Mars hides the programming complexity of the GPU behind the simple and familiar MapReduce interface. It is **up to 16 times faster** than its CPU-based counterpart for six common web applications on a quad-core machine."
 
-**Teach these moves:** (a) lead with the artifact, not throat-clearing; (b) build the gap on ONE contrastive conjunction (`but` / `However` / `Nevertheless`); (c) stake novelty explicitly ("As the first attempt..." / "To the best of our knowledge, the first..."); (d) name the SOTA baseline right in the abstract; (e) close on a single quantified result. The abstract for "Relational Joins on Graphics Processors" (SIGMOD 2008) uses the same shape and closes on "a performance improvement of **2-7X** over their **optimized** CPU-based counterparts" -- note the word *optimized*, which pre-empts the "you beat a strawman" objection inside the abstract.
+**Teach these moves:** (a) lead with the artifact, not throat-clearing; (b) build the gap on ONE contrastive conjunction (`but` / `However` / `Nevertheless`); (c) identify the specific advance and verify any priority claim against prior work; (d) name the SOTA baseline right in the abstract; (e) close on a single quantified result. The abstract for "Relational Joins on Graphics Processors" (SIGMOD 2008) uses the same shape and closes on "a performance improvement of **2-7X** over their **optimized** CPU-based counterparts" -- note the word *optimized*, which pre-empts the "you beat a strawman" objection inside the abstract.
 
 **A second opening pattern -- define the object first.** When the topic is a primitive or a new concept, open by defining it. Gather/Scatter (SC 2007): "*Gather and scatter are two fundamental data-parallel operations, where...*"; Comet (SoCC 2010): "*Batched stream processing* is a new distributed data processing paradigm that models recurring batch computations on incrementally bulk-appended data streams." The italicized named concept then recurs throughout the paper.
 
@@ -66,7 +76,7 @@ Prof. He's own abstract for "Mars: A MapReduce Framework on Graphics Processors"
 #### Worked example: challenges then one-to-one contributions
 **Derive challenges from named hardware/system constraints.** *Mars* (PACT 2008) enumerates exactly three, each tied to a concrete limitation: "First, the **synchronization overhead** ... must be low so that the system can scale to hundreds of processors. Second, due to the **lack of dynamic thread scheduling** on current GPUs, it is essential to allocate work evenly across threads... Third, the **core tasks** of MapReduce programs, including string processing, file manipulation and concurrent reads and writes, are unconventional to GPUs..." (no atomic ops, no dynamic scheduling, no dynamic memory allocation are the underlying constraints). *Relational Joins* (SIGMOD 2008) opens its design section the same way: "we have identified three technical challenges in join processing on GPUs:" (utilize computation + bandwidth to hide latency; handle read/write conflicts without atomics; handle data skews).
 
-**Then map contributions one-to-one, numbered inline in prose (NOT a bullet list).** Prof. He's papers consistently use the "First, we... Second, we... Third, we..." form. Verbatim from *Relational Joins* (SIGMOD 2008): "In summary, this paper makes the following three contributions. **First, we identify the technical challenges** in performing parallel query processing on GPUs and provide general solutions... **Second, we design and implement several representative join algorithms** ... **To the best of our knowledge, this is the first attempt to develop relational joins on graphics processors.** **Third, we discuss the lessons we have learned** ... and provide insights and suggestions on GPU programming..." Each item = one deliverable, and the novelty flag ("To the best of our knowledge, the first...") is planted inside the contribution list.
+**Map contributions to challenges. Numbered prose is one effective form.** Prof. He's papers consistently use the "First, we... Second, we... Third, we..." form. Verbatim from *Relational Joins* (SIGMOD 2008): "In summary, this paper makes the following three contributions. **First, we identify the technical challenges** in performing parallel query processing on GPUs and provide general solutions... **Second, we design and implement several representative join algorithms** ... **To the best of our knowledge, this is the first attempt to develop relational joins on graphics processors.** **Third, we discuss the lessons we have learned** ... and provide insights and suggestions on GPU programming..." Each item = one deliverable, and the novelty flag ("To the best of our knowledge, the first...") is planted inside the contribution list.
 
 The TODS 2009 journal extension shows how contributions grow when a conference paper becomes a system paper: "**First, we design and implement the first full-fledged query processor on the GPU.** ... **Second, we develop cost models for estimating query execution time on the GPU.** ... **Third, we implement support for... data sizes larger than the device memory, and propose coprocessing schemes...**" (a system + a model + a decision layer added on top of the original algorithms).
 
@@ -79,8 +89,8 @@ The TODS 2009 journal extension shows how contributions grow when a conference p
 ### Related Work
 - [ ] Categorized into distinct groups with bold leading titles
 - [ ] Detailed summaries per category
-- [ ] Includes a comparative table
-- [ ] Explains how this approach outperforms existing methods
+- [ ] Uses a comparative table if it clarifies the distinction
+- [ ] Explains where the work differs, including cases where an earlier method remains preferable
 
 ### Motivation Section
 - [ ] Itemized observations with quantitative/qualitative figures and tables
@@ -121,7 +131,7 @@ The TODS 2009 journal extension shows how contributions grow when a conference p
 
 ## PHASE 3: The Five-Figure Rule
 
-Every good systems paper needs at least 5 meaningful figures. Check for:
+Use [visual evidence](../../references/visual-evidence.md) to test what a reader can infer from the visuals alone, including Figure 1, captions, tables and failure cases. For a systems paper check these five roles across the overview and evaluation. Panels may share a figure.
 
 1. **Motivation figure** - bottleneck/time breakdown showing WHY this work is needed
 2. **Overall comparison figure** - outperforming state-of-the-art
@@ -129,7 +139,7 @@ Every good systems paper needs at least 5 meaningful figures. Check for:
 4. **Individual techniques impact figure** - contribution of EACH proposed technique
 5. **Real-world application impact figure** - end-to-end improvement in practice
 
-Flag any missing figures and suggest what they should contain.
+Flag missing evidence and suggest the most useful visual. For other genres substitute the relevant roles, such as sampling coverage and representative errors.
 
 ### Worked example: the 5-figure rule mapped onto Prof. He's own papers
 
@@ -237,7 +247,7 @@ Bullet points of what the paper does well.
 ### Critical Issues (Must Fix)
 Numbered list of issues that would likely lead to rejection. For each:
 - What the issue is
-- Where it occurs (section/page)
+- Where it occurs (short searchable quote or caption plus section/page)
 - How to fix it
 
 ### Minor Issues (Should Fix)
@@ -247,7 +257,7 @@ Numbered list of smaller improvements. For each:
 - Suggested fix
 
 ### Five-Figure Rule Status
-List which of the 5 required figures are present/missing.
+List covered and missing roles, with the figure, table or panel delivering each one.
 
 ### Pre-Submission Checklist Failures
 List which of the 28 items failed.

@@ -27,6 +27,12 @@ This means:
 
 ## RESEARCH COLLABORATION
 
+### Project setup and handover
+
+Agree on the question, each person's time and concurrent commitments, credit expectations, decision owner and destination for the work. Set up a shared code revision, manuscript root, figure sources, issue tracker and communication channel. Record required access and who can provide it. Agree on input permissions, compute and API budget, where durable results live, and which artifacts can ultimately be shared. Avoid carrying lab-specific accounts or quotas into a new project.
+
+For each meeting capture `claim or question | evidence link | unresolved issue | decision | owner | next check`. Reuse [claim and evidence](../../references/claim-evidence.md) in weekly slides. When a reader disagrees, keep their words and the resolution together using `/openbs-review peer`.
+
 ### Five Rules of Effective Collaboration
 
 #### 1. Prompt Response to Feedback
@@ -159,6 +165,10 @@ This means:
 - For longer visits: can take on a subsection, progressing to more independent work
 - **PhD student leads the project** and should be first author if publication results
 
+### First mentored task
+
+Use `/openbs-experiment warmup` on one repository. Agree on a small baseline, one perturbation and a timebox. Review the lab note together. Judge whether the student can explain the discrepancy and choose a next test. Scale the responsibility to demonstrated independence. A blocked run with a reproducible diagnosis can be useful progress.
+
 ### First Month
 - [ ] Campus tour and designated workspace on arrival
 - [ ] Meet the team proactively (talk to at least 5 people)
@@ -186,7 +196,7 @@ This means:
   2. **Industry-oriented**: Build code/demos useful for their career and group demonstrations
 
 ### End of Internship
-- [ ] Proper handover of all documents, code, and data
+- [ ] Name a maintainer and rehearse one reproduction from the handover notes. Record version, remaining issues, access transfer and release decisions with `/openbs-release artifacts`.
 - [ ] Submit final report
 - [ ] Continue paper revisions, system maintenance, and remote collaboration after departure
 - [ ] Visiting does NOT guarantee a recommendation letter -- must be earned through meaningful work
@@ -250,7 +260,7 @@ CC: Prof. Bingsheng He
 Based on the type requested:
 
 ### For `research`:
-- Collaboration setup checklist
+- Collaboration setup checklist including access, run budget and release owners
 - Communication plan template
 - Authorship discussion framework
 

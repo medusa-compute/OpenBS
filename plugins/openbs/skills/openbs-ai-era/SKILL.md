@@ -60,7 +60,7 @@ Reference: raintreebook (returns to this in nearly every chapter) | XtraGPT (ACL
 ### `reviewing` (self-review before submission)
 - **Use AI to:** stress-test the draft -- "as a skeptical SIGMOD reviewer, give the 3 most likely reasons to reject"; "which claim is least supported by the evidence shown?"
 - **Keep human:** deciding which of those concerns is real and which fix actually matters. Treat AI output as *leads to verify*, not verdicts.
-- See `/openbs-review` Phase 7 for the integrated self-review pass.
+- Have the author record a first read. Use `/openbs-check` to produce a list of verifiable findings, then compare the strongest issues with an independent reader in `/openbs-review peer`. Track false alarms and misses alongside fixes. For writing comparisons use `/openbs-review rate` in a fresh context without previous edits or scores.
 
 ### `slides` (presentations)
 - **Use AI to:** critique clarity -- *"Please review these slides for clarity and effectiveness"* (his own prompt) -- catching dense slides, generic titles ("Experimental Results"), and undefined symbols.
